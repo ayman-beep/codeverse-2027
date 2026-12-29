@@ -8,8 +8,8 @@ React 18, TypeScript, Vite, GSAP (ScrollTrigger and SplitText) and Three.js.
 ```bash
 npm install
 npm run dev            # local preview at http://localhost:5173
-npm run build          # production build in dist/, for Netlify
-npm run build:preview  # build with #/ addresses that runs from any folder
+npm run build          # production build in dist/, with clean addresses like /hackathon
+npm run build:preview  # build with #/ addresses that runs from any folder (used for GitHub Pages)
 ```
 
 ## Where things are
@@ -70,9 +70,14 @@ npm run build:preview  # build with #/ addresses that runs from any folder
 
 ## Hosting
 
-`netlify.toml` builds with `npm run build` and serves `dist/`, and sends every
-address to the app so links like `/hackathon` work on refresh. For GitHub Pages
-under a repository name, set `base` in `vite.config.ts` to `/<repo>/`.
+The site is on GitHub Pages at https://ayman-beep.github.io/codeverse-2027/.
+`.github/workflows/pages.yml` builds it with `npm run build:preview` and deploys
+it on every push to `main` (Settings > Pages > Source must be GitHub Actions).
+That build uses `#/` addresses, so page links work on refresh without any
+server setup. To take the site down, turn Pages off in Settings or delete the repo.
+
+`netlify.toml` is kept for a host with clean addresses: it builds with
+`npm run build`, serves `dist/` and sends every address to the app.
 
 ## Still placeholder
 
