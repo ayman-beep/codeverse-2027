@@ -1,0 +1,156 @@
+/* ------------------------------------------------------------------
+   CodeVerse 2026/2027 corporate identity layer (from CND's CI guide).
+   Vibe: experimental, cyber, edgy. Elements: glitch effects, 3D
+   wireframes, distorted grids, terminal style text, fragmented objects.
+   Loaded last, so it wins over site.css and motion.css.
+   ------------------------------------------------------------------ */
+
+body { background: var(--void); color: var(--lilac); font-size: 17px; letter-spacing: .005em; }
+::selection { background: var(--magenta); color: var(--void); }
+:focus-visible { outline-color: var(--mint); }
+
+/* ---------- type: Jersey 10 titles, Bebas Neue labels, Adirek Sans text ---------- */
+h1, h2, h3, h4, legend, .wordmark, .ev-list a, .team-names button, .marquee span, .stat b, .agenda-row .mins,
+.facts b, .q-links b, .foot-big .wm, .count b, .gate-pick button b, .pc h3, .pc-ph-name, .tour-stop b, .team-ph span:first-child,
+.pgroup .logo, .faq summary, .hero-foot .place {
+  font-family: var(--display) !important; font-weight: 400 !important; letter-spacing: .01em !important;
+}
+h1 { line-height: .86; }
+h2 { line-height: .9; }
+h3 { font-size: clamp(24px, 2.2vw, 30px); line-height: 1; }
+.lead { font-family: var(--sans); font-weight: 500; letter-spacing: 0; }
+.note, .label, .chip, .btn, .nav a.nav-cta, .switch button, .tbc, .count span, .count-label, .brand span, .draft-strip,
+.ph-box, .foot-row, .ticks li::before, .tl-axis, .stat, label, .crumb, .reminder b, .pc-meta, .pc dt, .pc-ph-kind, .pc-ph-note, .pc-badge,
+.ev-map-cta, .aud-note button, .planet-hint, .spread, .wm-spread, .facts span, .form-warn strong, .err, .agenda-row .mins small {
+  font-family: var(--mono) !important; font-weight: 400 !important; letter-spacing: .06em !important;
+}
+.note, .label, label, .chip, .count-label, .pc-meta, .facts span { font-size: 15px !important; }
+.btn, .nav a.nav-cta { font-size: 17px !important; }
+.tbc { font-size: .8em !important; }
+.nav a { font: 500 16px/1 var(--sans); letter-spacing: .01em; }
+.wordmark { font-size: clamp(96px, 16vw, 260px); line-height: .78; }
+.wordmark > span:nth-child(2) { padding-left: .5em; }
+.ev-list a { font-size: clamp(40px, 6vw, 96px); line-height: .92; }
+.team-names button { font-size: clamp(32px, 4.4vw, 68px); line-height: 1; }
+.marquee span { font-size: clamp(36px, 5vw, 76px); }
+
+/* ---------- colour: Void 60, Violet 20, Lilac 10, Magenta 6, Mint 4 ---------- */
+.band { background: var(--void); }
+.band.alt { background: var(--void-2); --bg: var(--void-2); }
+.band.violet { background: var(--e-violet); --bg: var(--e-violet); --fg: var(--lilac); --muted: rgba(237,230,255,.82); --ghost: rgba(18,6,31,.32); --line: rgba(237,230,255,.3); color: var(--lilac); }
+.band.violet .tbc { color: var(--void); }
+.band.violet .marquee span { color: rgba(18, 6, 31, .5); }
+.band.violet .marquee span i { color: var(--lilac); }
+.site-head { background: rgba(18, 6, 31, .96); border-bottom: 1px solid var(--line); }
+.brand img { background: none; border-radius: 0; width: 56px; height: auto; }
+.draft-strip { background: var(--magenta); color: var(--void); }
+.btn { background: var(--lilac); color: var(--void); border-color: var(--lilac); }
+.btn::after { background-color: var(--magenta); }
+.btn.light { background: transparent; color: var(--lilac); border-color: var(--line); }
+.btn.light:hover { border-color: var(--mint); }
+.btn.sky, .band.violet .btn:not(.light), .hero-side .btn:not(.light) { background: var(--lilac); color: var(--void); border-color: var(--lilac); }
+.nav a.nav-cta { background: var(--magenta); color: var(--void); }
+.nav a[aria-current="page"] { text-decoration-color: var(--mint); }
+.switch button[aria-pressed="true"] { background: var(--mint); color: var(--void); }
+.menu-btn { background: var(--lilac) !important; color: var(--void) !important; }
+.chip.purple { background: var(--e-violet); color: var(--lilac); }
+.chip.sky, .page-hero .chip.sky { background: var(--lilac); color: var(--void); }
+.sticker { background: var(--bg); }
+.sticker.purple { background: var(--e-violet) !important; color: var(--lilac); --fg: var(--lilac); --muted: rgba(237,230,255,.85); }
+.sticker.sky { background: var(--lilac) !important; color: var(--void); --fg: var(--void); --muted: #4a3a6a; --line: rgba(18,6,31,.18); }
+.sticker.sky .tbc { color: var(--e-violet); }
+.tbc { color: var(--magenta); }
+input, select, textarea { color: var(--lilac); }
+select option { background: var(--void-2); color: var(--lilac); }
+input::placeholder, textarea::placeholder { color: rgba(237,230,255,.38); }
+input[type="checkbox"] { accent-color: var(--mint) !important; }
+select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23EDE6FF' stroke-width='1.6'/%3E%3C/svg%3E"); }
+.form-warn { background: rgba(255, 46, 196, .1); border: 1px solid rgba(255, 46, 196, .45); color: var(--lilac); }
+.err { color: var(--magenta); }
+.result pre { background: #0b0314; color: var(--mint); border-color: rgba(92, 225, 185, .35); }
+.legend, legend { color: var(--lilac); }
+.faq summary::after { color: var(--mint); }
+.tl-bar.ph { background: repeating-linear-gradient(-45deg, var(--magenta) 0 8px, transparent 8px 14px); }
+.ticks li::before { color: var(--mint); }
+.ev-list a.on, .ev-list a:hover, .team-names button.on { color: var(--lilac); }
+.ev-list a.on::before, .team-names button.on::before { content: "> "; color: var(--mint); }
+.pc-badge { color: var(--magenta); background: var(--lilac); }
+.pc h3 a:hover { color: var(--mint); }
+.pc dl { border-color: var(--line); }
+.glow-light .glow-fx { mix-blend-mode: screen; }
+.site-foot { background: #0b0314; }
+
+/* ---------- terminal style text ---------- */
+.section-head .note::before, .count-label::before, .ev-meta .note::before, .team-role .note::before, .crumb::before { content: "> "; color: var(--mint); }
+.term { font: 400 clamp(18px, 1.6vw, 24px)/1.2 var(--code); color: var(--mint); letter-spacing: .02em; margin: clamp(14px, 1.6vw, 22px) 0 0; white-space: nowrap; overflow: hidden; }
+.term b { color: var(--lilac); font-weight: 400; }
+.term .cur { display: inline-block; width: .5em; height: .95em; margin-left: .12em; vertical-align: -.1em; background: var(--mint); animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+/* ---------- glitch on the hero wordmark ---------- */
+.wordmark { position: relative; }
+.wm-g { position: absolute !important; inset: 0; pointer-events: none; opacity: 0; }
+.wm-g > span { display: block; }
+.wm-g > span:nth-child(2) { padding-left: .5em; }
+.wm-g.m { color: var(--magenta); mix-blend-mode: screen; }
+.wm-g.t { color: var(--mint); mix-blend-mode: screen; }
+
+/* ---------- distorted grid under the hero and page titles ---------- */
+.warp { position: absolute; left: 0; right: 0; bottom: 0; height: 46%; z-index: 0; pointer-events: none; overflow: hidden;
+  mask-image: linear-gradient(to top, #000 10%, transparent 92%); -webkit-mask-image: linear-gradient(to top, #000 10%, transparent 92%); }
+.warp svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.warp .warp-rows { height: 108%; will-change: transform; }
+.warp path { fill: none; stroke: rgba(92, 225, 185, .32); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.warp path.h { stroke: rgba(237, 230, 255, .22); }
+.page-hero .warp { height: 70%; }
+.hero-art polygon { mix-blend-mode: normal; }
+
+/* ---------- fragmented digital objects: placeholder tiles get broken pixel corners ---------- */
+.ph-box { background: linear-gradient(150deg, #1e0a3c, #4a17a8 55%, #8a2bd6) !important; color: var(--lilac); }
+.ph-box::after { content: ""; position: absolute; right: 0; top: 0; width: 44px; height: 44px; pointer-events: none;
+  background:
+    linear-gradient(var(--magenta), var(--magenta)) 0 0 / 11px 11px no-repeat,
+    linear-gradient(var(--mint), var(--mint)) 22px 11px / 11px 11px no-repeat,
+    linear-gradient(var(--lilac), var(--lilac)) 33px 0 / 11px 11px no-repeat,
+    linear-gradient(rgba(237,230,255,.4), rgba(237,230,255,.4)) 11px 33px / 11px 11px no-repeat; opacity: .85; }
+.team-ph { background: linear-gradient(150deg, #1e0a3c, hsl(var(--h) 70% 45%)) !important; }
+
+/* ---------- Byte, the mascot ---------- */
+.byte { display: block; height: auto; filter: drop-shadow(0 18px 30px rgba(0, 0, 0, .45)); user-select: none; pointer-events: none; }
+.page-hero .byte-hero { position: absolute; right: clamp(16px, 5vw, 96px); bottom: clamp(8px, 2vw, 24px); width: clamp(150px, 19vw, 300px); z-index: 1; }
+.page-hero .wrap { z-index: 2; }
+.gate-in .byte { width: 190px; margin: 0 auto 4px; }
+.q-byte { width: clamp(160px, 18vw, 260px); margin-top: 28px; }
+.cta-byte { width: clamp(150px, 16vw, 240px); margin-top: 32px; }
+.nf-byte { width: clamp(180px, 22vw, 300px); }
+.byte-says { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 18px; align-items: center; margin-top: 18px; }
+.byte-says img { width: 120px; }
+.byte-says p { margin: 0; font: 400 20px/1.25 var(--code); color: var(--mint); }
+.foot-logo { width: clamp(120px, 14vw, 200px); height: auto; }
+.foot-big { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 24px 40px; align-items: center; }
+.foot-big .wm { grid-column: 1 / -1; }
+@media (max-width: 860px) {
+  .page-hero .byte-hero { position: relative; right: auto; bottom: auto; width: 150px; margin: 8px 0 -8px auto; }
+  .foot-big { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { .term .cur { animation: none; } }
+.hero-copy { grid-template-rows: auto auto auto auto auto; }
+.hero-copy .term { grid-column: 1; grid-row: 3; align-self: start; }
+.hero-side { grid-row: 4; padding-top: clamp(18px, 3vh, 30px); }
+.hero-foot { grid-row: 5; border-top-color: rgba(237,230,255,.22); }
+.wordmark { color: var(--lilac); }
+.wm-spread { width: min(100%, 44vw); }
+@media (max-width: 860px) { .hero-copy .term { grid-row: auto; white-space: normal; } .hero-side, .hero-foot { grid-row: auto; } .wm-spread { width: 100%; } }
+
+/* Byte in 3D on page titles */
+.page-hero .byte3d.byte-hero { aspect-ratio: 1; width: clamp(220px, 28vw, 420px); bottom: clamp(-10px, 0vw, 8px); cursor: grab; touch-action: pan-y; }
+.byte3d { position: relative; outline: none; }
+.byte3d:active { cursor: grabbing; }
+.byte3d:focus-visible { box-shadow: 0 0 0 2px var(--mint); border-radius: 24px; }
+.byte3d-canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; display: block; opacity: 0; transition: opacity .5s; }
+.byte3d.is-ready .byte3d-canvas { opacity: 1; }
+.byte3d-fallback { position: absolute; inset: 12% 6% 6%; width: 88% !important; transition: opacity .4s; }
+.byte3d.is-ready .byte3d-fallback { opacity: 0; }
+@media (max-width: 720px) {
+  .page-hero .byte3d.byte-hero { width: 220px; margin: 0 -10px -14px auto; }
+}

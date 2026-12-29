@@ -1,0 +1,73 @@
+/* ------------------------------------------------------------------
+   GSAP drives the motion in the React build. These rules switch off the
+   older CSS transitions so the two never fight over the same property.
+   ------------------------------------------------------------------ */
+
+/* letter-by-letter headings (SplitText words and letters) */
+.sw { display: inline-block !important; white-space: nowrap; }
+.sc { display: inline-block !important; }
+.wordmark .sw, .wordmark .sc { display: inline-block !important; }
+
+/* photo strip: GSAP pops each photo in and drifts it */
+.strip .ph-box { opacity: 1; translate: none; scale: none; clip-path: none; transition: none; }
+
+/* scrolling words */
+.marquee-track { animation: none; will-change: transform; }
+
+/* event list description and the team photo slide with GSAP */
+.ev-meta, .team-photo { transition: none; }
+.team-shot, .team-shot img { transition: none; }
+
+/* tour route: GSAP draws the legs and shows the traveller */
+.journey .leg path { animation: none !important; }
+.journey:not(.go) .leg:not(.flight) path { stroke-dashoffset: 0; }
+.journey .traveller { opacity: 1; transition: none; }
+
+/* the hero's opening sequence fades these in; keep them visible if motion is off */
+@media (prefers-reduced-motion: reduce) {
+  .sw, .sc { opacity: 1 !important; visibility: visible !important; }
+}
+
+/* phones: the venue text and its button stack instead of overlapping */
+@media (max-width: 700px) {
+  .venue-img { height: auto; min-height: 380px; display: flex; flex-direction: column; justify-content: flex-end; gap: 20px; padding: 72px 24px 32px; }
+  .venue-btn, .venue-copy { position: relative; inset: auto; left: auto; right: auto; top: auto; bottom: auto; }
+  .venue-btn { align-self: flex-start; order: 2; }
+}
+
+/* ---------- Schedule: poster cards ---------- */
+.pc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 4vw, 56px) clamp(20px, 3vw, 40px); }
+.pc { display: grid; gap: 18px; align-content: start; }
+.pc-big { grid-column: 1 / -1; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: center; }
+.pc-link { display: block; border-radius: 14px; outline-offset: 4px; }
+.pc-poster { position: relative; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: #160f3d; }
+.pc-poster img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .7s cubic-bezier(.2,.7,.2,1); }
+.pc-link:hover .pc-poster img, .pc-link:hover .pc-ph { transform: scale(1.035); }
+.pc-ph { position: absolute; inset: 0; display: grid; grid-template-rows: auto 1fr auto; padding: clamp(16px, 2.2vw, 28px); color: #fff; transition: transform .7s cubic-bezier(.2,.7,.2,1);
+  background: radial-gradient(120% 90% at 80% 75%, hsl(var(--h) 75% 58%) 0%, hsl(calc(var(--h) - 20) 60% 30%) 45%, #160f3d 100%); }
+.pc-rings { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: rgba(255,255,255,.16); stroke-width: 1; }
+.pc-ph > span { position: relative; }
+.pc-ph-kind { font: 500 11px/1 var(--mono); text-transform: uppercase; letter-spacing: .08em; opacity: .8; justify-self: end; }
+.pc-ph-name { align-self: center; font: 800 clamp(26px, 3.4vw, 48px)/.95 var(--sans); letter-spacing: -.04em; text-transform: uppercase; max-width: 12ch; }
+.pc-ph-name.big { font-size: clamp(34px, 5.4vw, 80px); }
+.pc-ph-note { font: 500 11px/1 var(--mono); text-transform: uppercase; opacity: .75; }
+.pc-ph-note .tbc { color: var(--ice); }
+.pc-badge { position: absolute; left: 14px; top: 14px; padding: 7px 12px; border-radius: 99px; background: #fff; color: var(--orchid); font: 700 10px/1 var(--mono); text-transform: uppercase; letter-spacing: .08em; }
+.pc-meta { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 0; font: 700 11px/1.4 var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+.pc h3 { margin: 6px 0 0; font-size: clamp(26px, 2.6vw, 40px); letter-spacing: -.04em; line-height: 1; }
+.pc-big h3 { font-size: clamp(32px, 4vw, 60px); }
+.pc h3 a { color: inherit; text-decoration: none; }
+.pc h3 a:hover { color: var(--orchid); }
+.pc-tag { margin: 10px 0 0; color: var(--muted); font-size: 16px; }
+.pc dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 18px; margin: 18px 0 0; padding-top: 16px; border-top: 1px solid var(--line); font-size: 14px; }
+.pc dt { font: 500 11px/1.9 var(--mono); text-transform: uppercase; color: var(--muted); }
+.pc dd { margin: 0; font-weight: 600; }
+.pc .row { margin-top: 18px; }
+@media (max-width: 860px) {
+  .pc-grid { grid-template-columns: minmax(0, 1fr); }
+  .pc-big { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { .pc-poster img, .pc-ph { transition: none; } }
+.pc-flip { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); }
+.pc-flip .pc-link { order: 2; }
+@media (max-width: 860px) { .pc-flip { grid-template-columns: minmax(0, 1fr); } .pc-flip .pc-link { order: 0; } }
