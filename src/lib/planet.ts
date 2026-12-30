@@ -103,7 +103,7 @@ export function startPlanet(box: HTMLElement, hint: HTMLElement | null, onReady?
   grad.addColorStop(0, "rgba(140,90,255,0.55)"); grad.addColorStop(0.5, "rgba(76,195,255,0.16)"); grad.addColorStop(1, "rgba(76,195,255,0)");
   g2.fillStyle = grad; g2.fillRect(0, 0, 256, 256);
   const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(gc), blending: THREE.AdditiveBlending, depthWrite: false, transparent: true }));
-  glow.scale.set(7.5, 7.5, 1); glow.position.z = -1.5;
+  glow.scale.set(6.2, 6.2, 1); glow.position.z = -1.5; // fades out before the canvas edge
   scene.add(glow);
 
   // the </> mark: a raised 3D piece built into the planet's surface. It is
@@ -133,7 +133,7 @@ export function startPlanet(box: HTMLElement, hint: HTMLElement | null, onReady?
 
   // sparkles around the planet
   const sparkTex = sparkleTexture();
-  const sparks = [[-2.6, 1.9, 0.22], [2.7, 2.2, 0.3], [3.0, -0.6, 0.2], [-2.9, -1.2, 0.16], [-1.2, -2.5, 0.14], [1.9, -2.4, 0.18], [0.6, 2.8, 0.12]].map(([x, y, s], i) => {
+  const sparks = [[-2.3, 1.8, 0.22], [2.3, 2.0, 0.28], [2.55, -0.6, 0.2], [-2.5, -1.1, 0.16], [-1.1, -2.3, 0.14], [1.7, -2.2, 0.18], [0.5, 2.45, 0.12]].map(([x, y, s], i) => {
     const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: sparkTex, color: i % 2 ? 0xc9b8ff : 0xbfe6ff, transparent: true, depthWrite: false }));
     m.position.set(x, y, 0.5); m.scale.set(s, s, 1); m.userData = { s, ph: i * 1.7 };
     scene.add(m);
@@ -149,7 +149,7 @@ export function startPlanet(box: HTMLElement, hint: HTMLElement | null, onReady?
   system.add(shell);
   const fragGeos = [new THREE.OctahedronGeometry(0.2), new THREE.TetrahedronGeometry(0.22), new THREE.BoxGeometry(0.26, 0.26, 0.26), new THREE.IcosahedronGeometry(0.18)];
   const fragCols = [0xede6ff, 0xff2ec4, 0x5ce1b9, 0x7b2ff7, 0xede6ff, 0xff2ec4];
-  const fragments = [[-2.9, 0.9, 0.4], [2.6, 1.5, -0.3], [3.1, -1.4, 0.6], [-2.4, -2.1, -0.2], [0.9, 2.7, 0.2], [-0.6, -2.85, 0.5]].map(([x, y, z], i) => {
+  const fragments = [[-2.45, 0.9, 0.2], [2.25, 1.55, -0.3], [2.45, -1.35, 0.2], [-2.1, -1.9, -0.2], [0.9, 2.3, 0.1], [-0.6, -2.4, 0.2]].map(([x, y, z], i) => {
     const m = new THREE.LineSegments(new THREE.EdgesGeometry(fragGeos[i % fragGeos.length]), new THREE.LineBasicMaterial({ color: fragCols[i], transparent: true, opacity: 0.85 }));
     m.position.set(x, y, z); m.userData = { y, ph: i * 1.3, sp: 0.4 + (i % 3) * 0.25 };
     scene.add(m);

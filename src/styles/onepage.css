@@ -139,3 +139,5 @@ label.check input { flex: none; width: 20px; height: 20px; margin: 2px 0 0; acce
 .planet-box.planet-live .planet-canvas { opacity: 1; }
 .planet-box .planet-fallback { transition: opacity .6s ease; }
 .planet-box.planet-live .planet-fallback { opacity: 0; }
+/* soften the canvas edge so nothing ever ends in a hard line */
+.planet-box .planet-canvas { -webkit-mask-image: radial-gradient(closest-side, #000 92%, transparent 100%); mask-image: radial-gradient(closest-side, #000 92%, transparent 100%); }
