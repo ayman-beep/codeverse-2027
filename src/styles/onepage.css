@@ -255,3 +255,4 @@ label.check input { flex: none; width: 20px; height: 20px; margin: 2px 0 0; acce
 .win-joined { border-top: 1px dashed var(--line); }
 #series.band { padding-top: clamp(56px, 7vw, 96px); }
 @media (max-width: 640px) { .brand .brand-name, .brand .brand-x { display: inline; } .brand { gap: 8px; } }
+.pgroup .logo .org-logo { width: min(80%, 150px); height: auto; }

@@ -11,6 +11,7 @@ import { Planet } from "../components/Planet";
 import { TourMap } from "../components/TourMap";
 import { WarpGrid } from "../components/WarpGrid";
 import { CV, type Sponsor } from "../data/content";
+import pekomLogo from "../assets/img/pekom-logo.webp";
 import { useAudience } from "../lib/audience";
 import { isTbc, Tbc, Val } from "../lib/format";
 import { gsap, reduceMotion, ScrollTrigger, useGSAP } from "../lib/gsap";
@@ -331,7 +332,7 @@ const PartnerGroups = () => {
   const now = CV.sponsors;
   const logos = (list: Sponsor[]) => list.map((x) => <a key={x.name} className="logo" href={x.url} target="_blank" rel="noopener"><img src={x.logo} alt={x.name} /></a>);
   const groups: [string, ReactNode][] = [
-    ["Organiser", <><div className="logo">PEKOM<br />Universiti Malaya</div><div className="logo">FSKTM<br />Universiti Malaya</div></>],
+    ["Organiser", <><div className="logo"><img className="org-logo" src={pekomLogo} alt="PEKOM, the Computer Club of Universiti Malaya" /></div><div className="logo ph">FSKTM logo <Tbc /></div></>],
     ["Platinum sponsors", now.length ? logos(now) : ph(2, "Platinum sponsor")],
     ["Gold sponsors", ph(2, "Gold sponsor")],
     ["Partners", ph(4, "Partner")],
