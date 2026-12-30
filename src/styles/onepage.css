@@ -421,3 +421,31 @@ a.faq-ask-row:hover { color: #fff; }
 .cta-main { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
 .cta-band .cta-byte { margin-top: 0; flex: none; width: clamp(110px, 14vw, 220px); }
 @media (max-width: 600px) { .cta-main { flex-direction: column; align-items: flex-start; } .cta-band .cta-byte { align-self: flex-end; width: 110px; margin-top: -10px; } }
+
+/* ---------- hero countdown: split-flap tiles ---------- */
+.flipclock { display: flex; gap: clamp(10px, 1.6vw, 18px); align-items: flex-start; }
+.fu { display: grid; justify-items: center; gap: 8px; }
+.fu-tiles { display: flex; gap: 3px; perspective: 400px; }
+.fu-label { font: 500 10.5px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: rgba(237, 230, 255, .75); }
+.fd { --h: clamp(48px, 4.4vw, 64px); position: relative; display: block; width: calc(var(--h) * .72); height: var(--h); border-radius: 6px; font: 400 calc(var(--h) * .78)/1 var(--display); color: #fff; font-variant-numeric: tabular-nums; box-shadow: 0 6px 16px rgba(0, 0, 0, .35), inset 0 0 0 1px rgba(237, 230, 255, .1); }
+.fd-half { position: absolute; left: 0; right: 0; height: 50%; overflow: hidden; background: linear-gradient(180deg, #2a1150, #1c0a36); backface-visibility: hidden; }
+.fd-half > span { position: absolute; left: 0; right: 0; height: 200%; display: grid; place-items: center; }
+.fd-top { top: 0; border-radius: 6px 6px 0 0; border-bottom: 1px solid rgba(8, 2, 16, .9); }
+.fd-top > span { top: 0; }
+.fd-bot { bottom: 0; border-radius: 0 0 6px 6px; background: linear-gradient(180deg, #1c0a36, #150728); }
+.fd-bot > span { bottom: 0; }
+.fd::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; border-radius: 6px 6px 0 0; background: var(--mint); z-index: 3; opacity: .85; }
+.fd-flap-top { z-index: 2; transform-origin: 50% 100%; animation: fd-down .3s ease-in forwards; }
+.fd-flap-bot { z-index: 2; transform-origin: 50% 0; transform: rotateX(90deg); animation: fd-up .3s .3s ease-out forwards; }
+@keyframes fd-down { to { transform: rotateX(-90deg); } }
+@keyframes fd-up { to { transform: rotateX(0deg); } }
+.fu:last-child .fd::before { background: var(--magenta); }
+.cc-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-top: 16px; }
+.cc-tabs button { padding: 8px 4px; border: 1px solid rgba(237, 230, 255, .25); border-radius: 999px; background: transparent; color: var(--lilac); font: 500 11px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
+.cc-tabs button:hover { border-color: var(--mint); }
+.cc-tabs button.on { background: var(--mint); border-color: var(--mint); color: var(--void); }
+@media (max-width: 760px) { .fd { --h: clamp(38px, 10vw, 50px); } .flipclock { gap: 8px; } .cc-tabs button { font-size: 10px; padding: 8px 2px; } }
+@media (max-width: 380px) { .fd { --h: 36px; } .fu-tiles { gap: 2px; } }
+@media (prefers-reduced-motion: reduce) { .fd-flap-top, .fd-flap-bot { animation-duration: .01s; animation-delay: 0s; } }
+/* the display font sits high in its line box; nudge every digit down so it centres on the hinge */
+.fd-half > span { transform: translateY(calc(var(--h) * .09)); }

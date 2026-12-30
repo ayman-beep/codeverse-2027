@@ -17,12 +17,43 @@ const pad = (n: number) => String(n).padStart(2, "0");
 
 /* ---------- section 1: a countdown for each series, swiped or stepped ---------- */
 
-const COUNTDOWNS: { name: string; d: EventDate; note: string }[] = [
-  { name: "CodeVerse 2027 day 1", d: CV.dates.kickoff, note: "The opening and the first Workshop Tour stop" },
-  { name: "CodeVerse Undergraduate", d: CV.dates.ctfDay, note: "Internal CTF, then the hackathon on 26 to 27 Mar" },
-  { name: "CodeVerse Pre-U", d: CV.dates.preuDay, note: "The Pre-U mini hackathon" },
-  { name: "CodeVerse Workshop Tour", d: CV.dates.kickoff, note: "Station 1, Selangor" }
+const COUNTDOWNS: { name: string; tab: string; d: EventDate; note: string }[] = [
+  { name: "CodeVerse 2027 day 1", tab: "Day 1", d: CV.dates.kickoff, note: "The opening and the first Workshop Tour stop" },
+  { name: "CodeVerse Undergraduate", tab: "Undergrad", d: CV.dates.ctfDay, note: "Internal CTF, then the hackathon on 26 to 27 Mar" },
+  { name: "CodeVerse Pre-U", tab: "Pre-U", d: CV.dates.preuDay, note: "The Pre-U mini hackathon" },
+  { name: "CodeVerse Workshop Tour", tab: "Tour", d: CV.dates.kickoff, note: "Station 1, Selangor" }
 ];
+
+/* One split-flap tile: when the digit changes, the top half folds down over the old one. */
+const FlipDigit = ({ v }: { v: string }) => {
+  const prev = useRef(v);
+  const [state, setState] = useState({ cur: v, old: v, n: 0 });
+  useEffect(() => {
+    if (v === prev.current) return;
+    setState((s) => ({ cur: v, old: prev.current, n: s.n + 1 }));
+    prev.current = v;
+  }, [v]);
+  const { cur, old, n } = state;
+  const flipping = n > 0 && cur !== old;
+  return (
+    <span className="fd" aria-hidden="true">
+      <span className="fd-half fd-top"><span>{cur}</span></span>
+      <span className="fd-half fd-bot"><span>{flipping ? old : cur}</span></span>
+      {flipping && <span key={`t${n}`} className="fd-half fd-top fd-flap-top"><span>{old}</span></span>}
+      {flipping && <span key={`b${n}`} className="fd-half fd-bot fd-flap-bot" onAnimationEnd={() => setState((s) => ({ ...s, old: s.cur }))}><span>{cur}</span></span>}
+    </span>
+  );
+};
+
+const FlipUnit = ({ n, label }: { n: number; label: string }) => {
+  const txt = pad(n);
+  return (
+    <div className="fu">
+      <span className="fu-tiles" role="img" aria-label={`${n} ${label.toLowerCase()}`}>{txt.split("").map((c, i) => <FlipDigit key={txt.length - i} v={c} />)}</span>
+      <span className="fu-label">{label}</span>
+    </div>
+  );
+};
 
 export const CountdownCarousel = () => {
   const [i, setI] = useState(0);
@@ -53,11 +84,11 @@ export const CountdownCarousel = () => {
           <button type="button" aria-label="Next countdown" onClick={() => step(1)}>&gt;</button>
         </div>
       </div>
-      <div className="count cc-body" aria-live="off">
-        {["Days", "Hours", "Mins", "Secs"].map((l, k) => <div key={l}><b>{pad(p[k])}</b><span>{l}</span></div>)}
+      <div className="flipclock" aria-live="off">
+        {["Days", "Hours", "Mins", "Secs"].map((l, k) => <FlipUnit key={l} n={p[k]} label={l} />)}
       </div>
-      <div className="cc-dots" role="tablist" aria-label="Pick a countdown">
-        {COUNTDOWNS.map((x, k) => <button key={x.name} type="button" role="tab" aria-selected={k === i} aria-label={x.name} className={k === i ? "on" : undefined} onClick={() => { dir.current = k > i ? 1 : -1; setI(k); }}></button>)}
+      <div className="cc-tabs" role="tablist" aria-label="Pick a countdown">
+        {COUNTDOWNS.map((x, k) => <button key={x.name} type="button" role="tab" aria-selected={k === i} aria-label={x.name} className={k === i ? "on" : undefined} onClick={() => { dir.current = k > i ? 1 : -1; setI(k); }}>{x.tab}</button>)}
       </div>
     </div>
   );
