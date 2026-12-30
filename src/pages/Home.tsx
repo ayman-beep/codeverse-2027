@@ -4,7 +4,6 @@ import { Byte3D } from "../components/Byte3D";
 import { Posters } from "../components/Posters";
 import { CommitteeBoard, CountdownCarousel, FullTimeline, sponsorOpen } from "../components/Sections";
 import logoCi from "../assets/img/codeverse-logo-ci.webp";
-import pekomLogo from "../assets/img/pekom-logo.webp";
 import { SeriesWindow } from "../components/SeriesWindow";
 import { Ticks } from "../components/Shared";
 import { HeroArt } from "../components/Decor";
@@ -95,7 +94,7 @@ const Hero = () => {
           </div>
         ))}
         <div className="hero-side">
-          <div className="hero-logos"><img className="hero-logo" src={logoCi} alt="CodeVerse 2027 logo" /><span aria-hidden="true">×</span><img className="hero-pekom" src={pekomLogo} alt="PEKOM, the Computer Club of Universiti Malaya" /></div>
+          <img className="hero-logo" src={logoCi} alt="CodeVerse 2027 logo" />
           <p className="hosted">Hosted by PEKOM, the Computer Club of Universiti Malaya</p>
           <p data-for="school">A Workshop Tour that comes to your school, then a hackathon made for school and Pre-U students.</p>
           <p data-for="uni">An undergrad hackathon and an internal CTF at FSKTM, plus the Workshop Tour our committee runs in schools.</p>
@@ -335,7 +334,7 @@ const PartnerGroups = () => {
   const now = CV.sponsors;
   const logos = (list: Sponsor[]) => list.map((x) => <a key={x.name} className="logo" href={x.url} target="_blank" rel="noopener"><img src={x.logo} alt={x.name} /></a>);
   const groups: [string, ReactNode][] = [
-    ["Organiser", <><div className="logo"><img className="pekom-mark" src={pekomLogo} alt="PEKOM, Universiti Malaya" /></div><div className="logo">FSKTM<br />Universiti Malaya</div></>],
+    ["Organiser", <><div className="logo">PEKOM<br />Universiti Malaya</div><div className="logo">FSKTM<br />Universiti Malaya</div></>],
     ["Platinum sponsors", now.length ? logos(now) : ph(2, "Platinum sponsor")],
     ["Gold sponsors", ph(2, "Gold sponsor")],
     ["Partners", ph(4, "Partner")],
