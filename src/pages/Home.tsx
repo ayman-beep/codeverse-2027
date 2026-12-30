@@ -109,49 +109,6 @@ const Hero = () => {
   );
 };
 
-/* ---------- photo strip: each photo pops in on its own, then drifts right ---------- */
-const STRIP = [
-  { label: "Event photo", speed: -0.06, drift: 110 },
-  { label: "Workshop photo", speed: 0.04, drift: 50 },
-  { label: "Hackathon photo", speed: -0.1, drift: 140 },
-  { label: "CTF photo", speed: 0.02, drift: 70 },
-  { label: "Team photo", speed: -0.04, drift: 125 }
-];
-const Strip = () => {
-  const ref = useRef<HTMLDivElement>(null);
-  useGSAP(() => {
-    const strip = ref.current;
-    if (!strip || reduceMotion()) return;
-    const tiles = gsap.utils.toArray<HTMLElement>(".ph-box", strip);
-    gsap.set(tiles, { autoAlpha: 0, xPercent: -30, scale: 0.78, clipPath: "inset(0% 100% 0% 0%)" });
-    const shown = tiles.map(() => false);
-    const toX = tiles.map((t) => gsap.quickTo(t, "x", { duration: 0.8, ease: "power3.out" }));
-    const toY = tiles.map((t) => gsap.quickTo(t, "y", { duration: 0.8, ease: "power3.out" }));
-    ScrollTrigger.create({
-      trigger: strip, start: "top bottom", end: "bottom top",
-      onUpdate: (self) => {
-        const p = self.progress, r = strip.getBoundingClientRect(), scale = Math.min(1, innerWidth / 1200);
-        tiles.forEach((t, i) => {
-          const on = p > 0.12 + i * 0.07;
-          if (on !== shown[i]) {
-            shown[i] = on;
-            gsap.to(t, on
-              ? { autoAlpha: 1, xPercent: 0, scale: 1, clipPath: "inset(0% 0% 0% 0%)", duration: 0.45, ease: "back.out(1.6)", overwrite: "auto" }
-              : { autoAlpha: 0, xPercent: -30, scale: 0.78, clipPath: "inset(0% 100% 0% 0%)", duration: 0.3, ease: "power2.in", overwrite: "auto" });
-          }
-          toX[i]((p - 0.45) * STRIP[i].drift * 2 * scale);
-          toY[i]((r.top - innerHeight / 2) * STRIP[i].speed);
-        });
-      }
-    });
-  }, { scope: ref });
-  return (
-    <div className="strip" ref={ref} aria-hidden="true">
-      {STRIP.map((s) => <div key={s.label} className="ph-box">{s.label}</div>)}
-    </div>
-  );
-};
-
 /* ---------- events: the row in the middle of the screen lights up ---------- */
 const Events = () => {
   const { aud } = useAudience();
@@ -431,7 +388,6 @@ export const Home = () => {
         </section>
       </div>
 
-      <Strip />
       <Events />
       <section className="venue">
         <div className="wrap"><h2 className="venue-title" data-reveal=""><span>20 Feb to 27 Mar</span><span>FSKTM, Universiti Malaya</span></h2></div>
