@@ -236,10 +236,10 @@ export const RoleSurvey = () => {
             <label className="survey-select">
               <span className="sr-only">Your role</span>
               <select value={series ?? ""} onChange={(e) => (e.target.value ? open(e.target.value as SeriesKey) : reset())}>
-                <option value="">Choose your category (shows all 3 series)</option>
-                <option value="undergrad">UM undergraduate student: CodeVerse Undergraduate</option>
-                <option value="preu">Pre-U, matriculation or high school student: CodeVerse Pre-U</option>
-                <option value="tour">High school or outreach partner: CodeVerse Workshop Tour</option>
+                <option value="">Choose your category</option>
+                <option value="undergrad">UM undergraduate student</option>
+                <option value="preu">Pre-U or high school student</option>
+                <option value="tour">School or outreach partner</option>
               </select>
             </label>
           </div>
@@ -269,7 +269,7 @@ export const SeriesWindow = () => {
             {SERIES_KEYS.map((k, i) => (
               <button type="button" key={k} className={`side-btn${series === k ? " selected" : ""}`} aria-current={series === k ? "true" : undefined} onClick={() => open(k)}>
                 <span className="side-num">0{i + 1}</span>
-                <span><b>{SERIES[k].name}</b><small>{SERIES[k].short}</small></span>
+                <span><b><span className="side-pre">CodeVerse </span>{SERIES[k].name.replace(/^CodeVerse /, "")}</b><small>{SERIES[k].short}</small></span>
               </button>
             ))}
           </nav>

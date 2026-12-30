@@ -187,7 +187,7 @@ label.check input { flex: none; width: 20px; height: 20px; margin: 2px 0 0; acce
 .ev-arrows button:disabled { opacity: .35; cursor: default; }
 .ev-line { height: 3px; background: var(--line); margin-bottom: 18px; overflow: hidden; }
 .ev-fill { display: block; height: 100%; background: linear-gradient(90deg, var(--e-violet), var(--mint)); transform-origin: left; }
-.ev-track { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(260px, 300px); gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 6px 2px 18px; scrollbar-width: thin; scrollbar-color: var(--e-violet) transparent; cursor: grab; }
+.ev-track { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(260px, 300px); gap: 16px; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scroll-padding-inline: 2px; padding: 10px 2px 18px; scrollbar-width: thin; scrollbar-color: var(--e-violet) transparent; cursor: grab; }
 .ev-track.dragging { cursor: grabbing; scroll-snap-type: none; }
 .ev-track.dragging .ev-card { pointer-events: none; }
 .ev-card { scroll-snap-align: start; display: grid; gap: 10px; align-content: start; min-height: 230px; padding: 20px; border: 1px solid var(--line); background: var(--void-2); color: var(--lilac); text-decoration: none; transition: border-color .2s, translate .2s; }
@@ -220,11 +220,6 @@ label.check input { flex: none; width: 20px; height: 20px; margin: 2px 0 0; acce
   .leads { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 760px) {
-  .win-split { grid-template-columns: 1fr; }
-  .win-side { flex-direction: row; overflow-x: auto; border-right: 0; border-bottom: 1px solid var(--line); padding: 10px; gap: 8px; }
-  .side-btn { flex: 0 0 auto; padding: 8px 12px; gap: 8px; }
-  .side-btn b { font-size: 13px; white-space: nowrap; }
-  .side-btn small { display: none; }
   .side-num { width: 24px; height: 24px; font-size: 11px; }
   .reg-meta, .deck-card { grid-template-columns: 1fr; }
   .deck-cover { aspect-ratio: 16 / 9; }
@@ -256,3 +251,30 @@ label.check input { flex: none; width: 20px; height: 20px; margin: 2px 0 0; acce
 #series.band { padding-top: clamp(56px, 7vw, 96px); }
 @media (max-width: 640px) { .brand .brand-name, .brand .brand-x { display: inline; } .brand { gap: 8px; } }
 .pgroup .logo .org-logo { width: min(80%, 150px); height: auto; }
+.pgroup .logo.logo-light { background: #fff; border-color: #fff; }
+
+/* three packages never leave an empty cell: three across, or one per row */
+.pkg-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 900px) { .pkg-grid { grid-template-columns: 1fr; } }
+
+/* phones: shorter tab names and a title bar that never cuts its text */
+@media (max-width: 760px) {
+  .side-pre { display: none; }
+  .win-dots span { white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; font-size: 11px; }
+}
+/* people grids: each card carries its own border, so a short last row leaves no coloured gap */
+.mod .grid.people { background: transparent; border: 0; gap: 8px; }
+.mod .grid.people > * { border: 1px solid var(--line); }
+
+/* tablets and phones: the series tabs sit in a row above the window so the content gets the full width */
+@media (max-width: 1024px) {
+  .win-split { grid-template-columns: 1fr; }
+  .win-side { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-right: 0; border-bottom: 1px solid var(--line); padding: 10px; gap: 8px; }
+  .side-btn { justify-content: center; padding: 10px 12px; }
+  .side-btn.selected { border-radius: 14px; }
+}
+@media (max-width: 760px) {
+  .side-btn { flex-direction: column; text-align: center; padding: 8px 6px; gap: 6px; }
+  .side-btn b { font-size: 12px; }
+  .side-btn small { display: none; }
+}

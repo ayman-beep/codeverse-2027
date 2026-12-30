@@ -12,6 +12,7 @@ import { TourMap } from "../components/TourMap";
 import { WarpGrid } from "../components/WarpGrid";
 import { CV, type Sponsor } from "../data/content";
 import pekomLogo from "../assets/img/pekom-logo.webp";
+import umLogo from "../assets/img/um-logo.webp";
 import { useAudience } from "../lib/audience";
 import { isTbc, Tbc, Val } from "../lib/format";
 import { gsap, reduceMotion, ScrollTrigger, useGSAP } from "../lib/gsap";
@@ -332,7 +333,7 @@ const PartnerGroups = () => {
   const now = CV.sponsors;
   const logos = (list: Sponsor[]) => list.map((x) => <a key={x.name} className="logo" href={x.url} target="_blank" rel="noopener"><img src={x.logo} alt={x.name} /></a>);
   const groups: [string, ReactNode][] = [
-    ["Organiser", <><div className="logo"><img className="org-logo" src={pekomLogo} alt="PEKOM, the Computer Club of Universiti Malaya" /></div><div className="logo ph">FSKTM logo <Tbc /></div></>],
+    ["Organiser", <><div className="logo"><img className="org-logo" src={pekomLogo} alt="PEKOM, the Computer Club of Universiti Malaya" /></div><div className="logo logo-light"><img className="org-logo" src={umLogo} alt="Universiti Malaya" /></div></>],
     ["Platinum sponsors", now.length ? logos(now) : ph(2, "Platinum sponsor")],
     ["Gold sponsors", ph(2, "Gold sponsor")],
     ["Partners", ph(4, "Partner")],
@@ -487,7 +488,7 @@ export const Home = () => {
           </div></div>
           <PartnerGroups />
           <div className="section-head" id="packages" style={{ marginTop: 72 }}><div><h3 className="no-split" style={{ textTransform: "uppercase" }}>Sponsorship packages</h3><p className="lead">A short overview. The full details are in the deck.</p></div></div>
-          <div className="grid">{CV.packages.map((p, i) => <div className={`sticker ${i === 1 ? "purple" : ""}`} key={p.name}><h3>{p.name}</h3><Ticks list={p.perks} /></div>)}</div>
+          <div className="grid pkg-grid">{CV.packages.map((p, i) => <div className={`sticker ${i === 1 ? "purple" : ""}`} key={p.name}><h3>{p.name}</h3><Ticks list={p.perks} /></div>)}</div>
           <div style={{ marginTop: 48, maxWidth: 860 }}><SprForm /></div>
         </div>
       </section>

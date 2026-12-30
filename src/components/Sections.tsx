@@ -131,9 +131,10 @@ export const FullTimeline = () => {
   useGSAP(() => {
     if (reduceMotion()) return;
     const cards = gsap.utils.toArray<HTMLElement>(".ev-card", track.current);
-    gsap.from(cards, { autoAlpha: 0, y: 40, rotate: 2, duration: 0.7, ease: "power3.out", stagger: 0.08, scrollTrigger: { trigger: wrap.current, start: "top 82%", once: true } });
-    gsap.fromTo(".ev-fill", { scaleX: 0 }, { scaleX: progress || 0.002, duration: 1.4, ease: "power2.out", scrollTrigger: { trigger: wrap.current, start: "top 80%", once: true } });
-    gsap.fromTo(cards, { x: 70 }, { x: -70, ease: "none", scrollTrigger: { trigger: wrap.current, start: "top bottom", end: "bottom top", scrub: true } });
+    // the cards wipe in from the bottom inside their own box, so nothing slides past the edges
+    gsap.fromTo(cards, { clipPath: "inset(100% 0% 0% 0%)", autoAlpha: 0 }, { clipPath: "inset(0% 0% 0% 0%)", autoAlpha: 1, duration: 0.8, ease: "power3.out", stagger: 0.07, clearProps: "clipPath", scrollTrigger: { trigger: wrap.current, start: "top 82%", once: true } });
+    // the progress line fills up to today as the page scrolls through the section
+    gsap.fromTo(".ev-fill", { scaleX: 0 }, { scaleX: progress || 0.002, ease: "none", scrollTrigger: { trigger: wrap.current, start: "top 90%", end: "center 55%", scrub: 0.6 } });
   }, { scope: wrap });
 
   const by = (dx: number) => track.current?.scrollBy({ left: dx, behavior: reduceMotion() ? "auto" : "smooth" });
