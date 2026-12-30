@@ -227,9 +227,7 @@ const Tour = () => {
 export const RoleSurvey = () => {
   const { series, open, reset } = useSeries();
   return (
-    <section className="band survey-band" id="survey">
-      <div className="wrap">
-        <div className="survey-box">
+    <div className="survey-box survey-joined" id="survey">
           <Byte pose="hi" />
           <div>
             <span className="note">Role survey</span>
@@ -245,9 +243,7 @@ export const RoleSurvey = () => {
               </select>
             </label>
           </div>
-        </div>
-      </div>
-    </section>
+    </div>
   );
 };
 
@@ -262,8 +258,8 @@ export const SeriesWindow = () => {
   return (
     <section className="band alt" id="series">
       <div className="wrap">
-        <div className="section-head"><h2 data-reveal="">The series</h2><p className="note">Pick one to open it here</p></div>
-        <div className="win">
+        <RoleSurvey />
+        <div className="win win-joined">
           <div className="win-bar">
             <div className="win-dots"><i></i><i></i><i></i><span>{series ? SERIES[series].title : "select_a_series.exe"}</span></div>
             {series && <button type="button" className="win-reset" onClick={reset}>Show all 3 series</button>}

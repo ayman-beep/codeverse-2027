@@ -249,3 +249,8 @@ label.check input { flex: none; width: 20px; height: 20px; margin: 2px 0 0; acce
 .foot-pekom { height: clamp(34px, 3.4vw, 50px); width: auto; }
 .pgroup .logo .pekom-mark { height: 30px; width: auto; }
 @media (max-width: 640px) { .brand .brand-pekom { height: 16px; } }
+
+/* the role question sits on top of the series window as one block */
+.survey-joined { border-bottom: 0; background: linear-gradient(120deg, rgba(123,47,247,.22), rgba(92,225,185,.06)); box-shadow: 0 0 0 1px rgba(123,47,247,.35); }
+.win-joined { border-top: 1px dashed var(--line); }
+#series.band { padding-top: clamp(56px, 7vw, 96px); }

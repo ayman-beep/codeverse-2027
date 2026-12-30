@@ -5,7 +5,7 @@ import { Posters } from "../components/Posters";
 import { CommitteeBoard, CountdownCarousel, FullTimeline, sponsorOpen } from "../components/Sections";
 import logoCi from "../assets/img/codeverse-logo-ci.webp";
 import pekomLogo from "../assets/img/pekom-logo.webp";
-import { RoleSurvey, SeriesWindow } from "../components/SeriesWindow";
+import { SeriesWindow } from "../components/SeriesWindow";
 import { Ticks } from "../components/Shared";
 import { HeroArt } from "../components/Decor";
 import { Jump } from "../components/Jump";
@@ -458,7 +458,6 @@ export const Home = () => {
         </div>
       </section>
 
-      <RoleSurvey />
       <SeriesWindow />
 
       <section className="band" id="timeline">
