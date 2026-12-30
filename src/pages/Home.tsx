@@ -508,20 +508,27 @@ export const Home = () => {
       </section>
 
       <section className="band" id="faq">
-        <div className="wrap statement" style={{ alignItems: "end" }}>
-          <h2 data-reveal=""><span style={{ display: "block" }}>Got</span><span style={{ display: "block", paddingLeft: ".5em" }}>questions?</span></h2>
-          <div className="q-links">
-            <Jump to="faq-list"><span className="note">Read</span><b>The top 10</b></Jump>
-            <span><span className="note">Message</span><b>WhatsApp group <Tbc /></b></span>
-            <Jump to="footer"><span className="note">Contact</span><b>Email and socials</b></Jump>
-            <div className="byte-says"><Byte pose="idea" /><p>&gt; stuck? Byte reads every question in the FAQ.</p></div>
+        <div className="wrap">
+          <div className="section-head"><h2 data-reveal="">Got questions?</h2><p className="note">Draft list until High Com picks the final 10</p></div>
+          <div className="faq-layout">
+            <aside className="faq-help">
+              <Byte pose="idea" />
+              <p className="lead">The 10 questions people ask most. Tap a question to open its answer.</p>
+              <div className="faq-ask">
+                <b>Can't find yours?</b>
+                <span className="faq-ask-row">Message the WhatsApp group <Tbc /></span>
+                <Jump className="faq-ask-row" to="footer">Email us, the address is in Contact</Jump>
+              </div>
+            </aside>
+            <div className="faq faq-list" id="faq-list">
+              {CV.topFaq.map((f, i) => (
+                <details key={f.q} open={i === 0}>
+                  <summary><span className="faq-num">{String(i + 1).padStart(2, "0")}</span><span className="faq-q">{f.q}</span></summary>
+                  <p>{f.a}</p>
+                </details>
+              ))}
+            </div>
           </div>
-        </div>
-        <div className="wrap faq" id="faq-list" style={{ maxWidth: 860, marginTop: 72 }}>
-          <h3 className="no-split" style={{ fontSize: 30 }}>Top 10 questions</h3>
-          {CV.topFaq.map((f) => <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>)}
-          <p className="note">A draft list until High Com picks the final 10.</p>
-          <p className="note">Still stuck? Contact details are in the footer.</p>
         </div>
       </section>
 

@@ -95,15 +95,23 @@ const Schedule = () => {
   );
 };
 
-const Faq = () => (
-  <Frame file="questions.chat" to="#faq" cta="Read the FAQ">
-    <span className="ep-chat">
-      {CV.topFaq.slice(0, 3).map((f, i) => <span key={f.q} className="ep-msg" style={{ animationDelay: `${i * 0.3}s` }}>{f.q}</span>)}
-      <span className="ep-msg me" style={{ animationDelay: ".9s" }}>Byte answers the top 10 below</span>
-      <span className="ep-typing" aria-hidden="true"><i></i><i></i><i></i></span>
-    </span>
-  </Frame>
-);
+const Faq = () => {
+  // one real question and its answer, so it's clear what the FAQ gives you
+  const f = CV.topFaq.find((x) => !/TBC/.test(x.a)) ?? CV.topFaq[0];
+  const short = f.a.split(/(?<=\.)\s/)[0];
+  return (
+    <Frame file="questions.chat" to="#faq" cta="Read all 10 questions">
+      <span className="ep-kicker">How the FAQ works</span>
+      <span className="ep-chat">
+        <span className="ep-who">You ask</span>
+        <span className="ep-msg">{f.q}</span>
+        <span className="ep-who me">Byte answers</span>
+        <span className="ep-msg me" style={{ animationDelay: ".4s" }}>{short}</span>
+      </span>
+      <span className="ep-row"><span>{CV.topFaq.length - 1} more questions in the FAQ</span></span>
+    </Frame>
+  );
+};
 
 const UniHack = () => (
   <Frame file="undergrad_hackathon.exe" to="series:undergrad/hackathon" cta="See the hackathon">

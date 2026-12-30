@@ -361,3 +361,27 @@ label.check input { flex: none; width: 20px; height: 20px; margin: 2px 0 0; acce
   .ev-map.ep { padding: 14px; gap: 12px; }
   .ep-body { padding: 16px; gap: 12px; }
 }
+
+/* ---------- FAQ: the help on the left, the 10 questions on the right ---------- */
+.faq-layout { display: grid; grid-template-columns: minmax(240px, 1fr) minmax(0, 2.2fr); gap: 56px; align-items: start; }
+.faq-help { position: sticky; top: 100px; display: grid; gap: 18px; }
+.faq-help .byte { width: 120px; }
+.faq-help .lead { margin: 0; }
+.faq-ask { display: grid; gap: 0; border-top: 1px solid var(--line); }
+.faq-ask b { font: 400 13px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--mint); padding: 16px 0 10px; }
+.faq-ask-row { display: block; padding: 12px 0; border-bottom: 1px solid var(--line); color: var(--lilac); text-decoration: none; font-size: 16px; }
+a.faq-ask-row:hover { color: #fff; }
+.faq-list details:first-child { border-top: 1px solid var(--line); }
+.faq-list summary { align-items: baseline; }
+.faq-num { flex: none; width: 2.4em; font: 400 14px/1 var(--mono); color: var(--mint); }
+.faq-q { flex: 1; }
+.faq-list details p { padding-left: calc(2.4 * 14px + 24px); }
+.ep-who { font: 400 11px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.ep-who.me { align-self: flex-end; color: var(--mint); }
+@media (max-width: 900px) {
+  .faq-layout { grid-template-columns: 1fr; gap: 32px; }
+  .faq-help { position: static; grid-template-columns: 90px minmax(0, 1fr); align-items: center; }
+  .faq-help .byte { width: 90px; }
+  .faq-ask { grid-column: 1 / -1; }
+  .faq-list details p { padding-left: 0; }
+}
