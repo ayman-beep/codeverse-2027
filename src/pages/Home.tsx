@@ -178,7 +178,7 @@ const Events = () => {
   useGSAP(() => {
     const link = sec.current?.querySelector(`.ev-list a[data-i="${cur}"]`);
     const list = sec.current?.querySelector(".ev-list");
-    if (meta.current && link && list && innerWidth > 960) {
+    if (meta.current && link && list && innerWidth >= 1280) {
       const L = list.getBoundingClientRect(), r = link.getBoundingClientRect();
       gsap.to(meta.current, { y: r.top - L.top + r.height / 2 - L.height / 2, duration: 0.5, ease: "power3.out", overwrite: "auto" });
     } else if (meta.current) gsap.set(meta.current, { y: 0 });
@@ -480,7 +480,7 @@ export const Home = () => {
 
       <section className="band alt dots" id="sponsors">
         <div className="wrap">
-          <div className="section-head"><h2 data-reveal="">Become</h2><h2 data-reveal="">a partner</h2></div>
+          <div className="section-head partner-head"><h2 data-reveal="">Become</h2><h2 data-reveal="">a partner</h2></div>
           <div className="statement" style={{ marginBottom: 64 }}><span></span><div><p style={{ maxWidth: "46ch" }}>Put your organisation in front of school, Pre-U and university students who are starting out in computing. The sponsorship team will share the packages.</p>
             <div className="row">
               <Jump className="btn light" to="packages">Sponsorship packages</Jump>
@@ -542,11 +542,13 @@ export const Home = () => {
       <section className="band violet cta-band" id="contact">
         <div className="wrap statement" style={{ alignItems: "start" }}>
           <p style={{ color: "#d9d3ff", fontSize: 15, maxWidth: "30ch" }}>Registration takes one form, with no account. Pick a workshop, a hackathon or the CTF.</p>
-          <div>
-            <h2 data-reveal=""><span>Don't miss CodeVerse</span><span>Register now</span></h2>
-            <div className="row" style={{ marginTop: 36 }}><Jump className="btn" to="survey">Register</Jump><Jump className="btn light" to="faq-list">Read the FAQ</Jump></div>
+          <div className="cta-main">
+            <div>
+              <h2 data-reveal=""><span>Don't miss CodeVerse</span><span>Register now</span></h2>
+              <div className="row" style={{ marginTop: 36 }}><Jump className="btn" to="survey">Register</Jump><Jump className="btn light" to="faq-list">Read the FAQ</Jump></div>
+            </div>
+            <Byte pose="cheer" className="cta-byte" />
           </div>
-          <Byte pose="cheer" className="cta-byte" />
         </div>
       </section>
 

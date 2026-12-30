@@ -385,3 +385,39 @@ a.faq-ask-row:hover { color: #fff; }
   .faq-ask { grid-column: 1 / -1; }
   .faq-list details p { padding-left: 0; }
 }
+
+/* ================= responsive pass: phones, tablets and narrow desktop windows ================= */
+
+/* "Your CodeVerse": three columns only on wide screens */
+@media (min-width: 961px) and (max-width: 1279px) {
+  .events { grid-template-columns: minmax(0, 1fr) minmax(320px, 380px); gap: 32px 40px; align-items: start; }
+  .events .ev-list { grid-column: 1; grid-row: 1; }
+  .events .ev-meta { grid-column: 1; grid-row: 2; transform: none !important; }
+  .events .ev-art { grid-column: 2; grid-row: 1 / span 2; aspect-ratio: auto; height: 480px; }
+  .ev-list a { font-size: clamp(30px, 4.4vw, 52px); }
+}
+@media (max-width: 960px) {
+  .ev-list a { font-size: clamp(28px, 7vw, 48px); }
+}
+
+/* in numbers: two by two on small screens instead of one tall column */
+@media (max-width: 900px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } .stat b { font-size: clamp(44px, 10vw, 72px); } }
+
+/* announcements: the date sits above the notice on phones */
+@media (max-width: 600px) { .reminder { grid-template-columns: minmax(0, 1fr); gap: 6px; } }
+
+/* "Become a partner": the two words stay together on narrow screens */
+@media (max-width: 860px) { .partner-head { display: block; } .partner-head h2 { display: inline; margin-right: .3em; } }
+
+/* sponsor tiers: two logos a row on phones, four on wider screens, never one lonely tile */
+.pgroup .logos { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 900px) { .pgroup .logos { grid-template-columns: repeat(2, minmax(0, 1fr)); } .pgroup .logo { min-height: 90px; } }
+@media (max-width: 700px) { .pgroup { gap: 12px; padding: 24px 0; } }
+
+/* Instagram: three small tiles in one row on phones */
+@media (max-width: 760px) { .gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); } .gallery .ph-box, .gallery .ph-box:nth-child(2) { grid-column: span 1; aspect-ratio: 3 / 4; } }
+
+/* call to action: Byte stands beside the heading instead of on its own row */
+.cta-main { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
+.cta-band .cta-byte { margin-top: 0; flex: none; width: clamp(110px, 14vw, 220px); }
+@media (max-width: 600px) { .cta-main { flex-direction: column; align-items: flex-start; } .cta-band .cta-byte { align-self: flex-end; width: 110px; margin-top: -10px; } }
