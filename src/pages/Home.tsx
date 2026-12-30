@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type CSSProperties, type FormEvent, type R
 import { Byte } from "../components/Byte";
 import { Byte3D } from "../components/Byte3D";
 import { Posters } from "../components/Posters";
-import { CommitteeBoard, CountdownCarousel, FullTimeline, sponsorOpen } from "../components/Sections";
+import { CommitteeBoard, CountdownCarousel, FullTimeline } from "../components/Sections";
 import logoCi from "../assets/img/codeverse-logo-ci.webp";
 import { SeriesWindow } from "../components/SeriesWindow";
 import { Ticks } from "../components/Shared";
@@ -479,32 +479,18 @@ export const Home = () => {
       <section className="band alt dots" id="sponsors">
         <div className="wrap">
           <div className="section-head"><h2 data-reveal="">Become</h2><h2 data-reveal="">a partner</h2></div>
-          {sponsorOpen() ? (
-            <>
-              <div className="statement" style={{ marginBottom: 56 }}><span className="note">Sponsorship is open</span><div><p style={{ maxWidth: "46ch" }}>Put your organisation in front of school, Pre-U and university students who are starting out in computing. The deck has the packages and what each one gets you.</p>
-                <div className="row">
-                  {CV.links.sponsorDeck
-                    ? <a className="btn" href={CV.links.sponsorDeck} target="_blank" rel="noopener">Open the sponsorship deck</a>
-                    : <span className="btn off">Sponsorship deck <Tbc /></span>}
-                  <Jump className="btn light" to="spr-form">Email the sponsorship team</Jump>
-                </div>
-              </div></div>
-              <div className="deck-card sticker">
-                <div className="deck-cover"><span className="note">CodeVerse 2027</span><b>Sponsorship deck</b><span className="note">From the Sponsorship & PR team <Tbc /></span></div>
-                <div>
-                  <div className="section-head" id="packages" style={{ margin: 0 }}><div><h3 className="no-split" style={{ textTransform: "uppercase" }}>Sponsorship packages</h3><p className="lead">A short overview. The full details are in the deck.</p></div></div>
-                  <div className="grid">{CV.packages.map((p, i) => <div className={`sticker ${i === 1 ? "purple" : ""}`} key={p.name}><h3>{p.name}</h3><Ticks list={p.perks} /></div>)}</div>
-                </div>
-              </div>
-              <p className="note" style={{ marginTop: 24 }}>Sponsor logos replace the deck here once applications close{CV.dates.sponsorClose ? ` on ${CV.dates.sponsorClose.label}` : ""}. Closing date <Tbc /></p>
-              <div style={{ marginTop: 40, maxWidth: 860 }}><SprForm /></div>
-            </>
-          ) : (
-            <>
-              <PartnerGroups />
-              <div style={{ marginTop: 48, maxWidth: 860 }}><SprForm /></div>
-            </>
-          )}
+          <div className="statement" style={{ marginBottom: 64 }}><span></span><div><p style={{ maxWidth: "46ch" }}>Put your organisation in front of school, Pre-U and university students who are starting out in computing. The sponsorship team will share the packages.</p>
+            <div className="row">
+              <Jump className="btn light" to="packages">Sponsorship packages</Jump>
+              {CV.links.sponsorDeck
+                ? <a className="btn light" href={CV.links.sponsorDeck} target="_blank" rel="noopener">Open the sponsorship deck</a>
+                : <span className="btn light off">Sponsorship deck <Tbc /></span>}
+            </div>
+          </div></div>
+          <PartnerGroups />
+          <div className="section-head" id="packages" style={{ marginTop: 72 }}><div><h3 className="no-split" style={{ textTransform: "uppercase" }}>Sponsorship packages</h3><p className="lead">A short overview. The full details are in the deck.</p></div></div>
+          <div className="grid">{CV.packages.map((p, i) => <div className={`sticker ${i === 1 ? "purple" : ""}`} key={p.name}><h3>{p.name}</h3><Ticks list={p.perks} /></div>)}</div>
+          <div style={{ marginTop: 48, maxWidth: 860 }}><SprForm /></div>
         </div>
       </section>
 
