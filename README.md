@@ -16,15 +16,21 @@ npm run build:preview  # build that runs from any folder (used for GitHub Pages)
 
 - `src/data/content.ts`: every date, link, stop, FAQ and name on the site.
   Departments' updates go here. `null` or `"TBC"` shows as a TBC label.
-- The site is one page, laid out like the team's wireframe. `src/pages/Home.tsx`
-  holds every section in order: hero, intro, photo strip, role survey, the series
-  window, events, venue, topics, numbers, master timeline with the event posters,
-  announcements, Instagram, sponsors, committee, FAQ and the closing call. The
-  header links jump to each section and the footer holds the contact details.
+- The site is one page in the team's 8 sections, in `src/pages/Home.tsx`:
+  1. About: hero with the logo, Byte and a swipeable countdown for each series,
+     then the intro, photo strip, event list, venue, topics and numbers.
+  2. Role survey. 3. Series window. 4. Full timeline that scrolls sideways and
+  opens at today's date, then the master timeline, event posters and
+  announcements. 5. Sponsorship: the deck until `dates.sponsorClose`, then the
+  sponsor logos. 6. Committee board: 4 key roles, with every department folded
+  away. 7. Top 10 FAQs (`topFaq`). 8. Contact: Instagram, the closing call and
+  the footer. The header links jump to each section.
+- `src/components/Sections.tsx`: the countdown carousel, the group counter above
+  each form, the full timeline and the committee board.
 - `src/components/SeriesWindow.tsx`: the role survey and the series window. It
   shows 3 floating buttons until a role or a button is picked, then opens that
-  series with the other two in the taskbar. Undergraduate has Hackathon and CTF
-  tabs, Pre-U has the track picker, and Workshop Tour has the 4-state route map.
+  series. The side tab bar keeps the 3 series in a fixed order and marks the open one. Undergraduate has Hackathon and CTF
+  tabs, Pre-U has the Explorer and Builder track picker, and Workshop Tour has the 4-state route map.
   `src/lib/series.tsx` holds which series is open, and `Go` links open one from
   anywhere on the page (`series:tour#map`, `series:undergrad/ctf`).
 - `src/components/Forms.tsx`: the registration and project forms.

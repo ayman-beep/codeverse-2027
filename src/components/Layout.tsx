@@ -13,7 +13,7 @@ const NAV: { to: string; label: string }[] = [
   { to: "#home", label: "Home" },
   { to: "#survey", label: "Who are you" },
   { to: "#series", label: "Series" },
-  { to: "#schedule", label: "Schedule" },
+  { to: "#timeline", label: "Timeline" },
   { to: "#sponsors", label: "Sponsors" },
   { to: "#committee", label: "Committee" },
   { to: "#faq", label: "FAQ" },

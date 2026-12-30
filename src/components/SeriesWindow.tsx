@@ -8,6 +8,7 @@ import { Byte3D } from "./Byte3D";
 import { Countdown } from "./Countdown";
 import { Lock } from "./Decor";
 import { RegForm, SubmitForm } from "./Forms";
+import { RegMeta } from "./Sections";
 import { Agenda, Materials, People, Spotlight, Ticks } from "./Shared";
 import { TourMap } from "./TourMap";
 
@@ -85,7 +86,7 @@ const Undergrad = () => {
           <Mod tag="A2" title="Tentative schedule"><Phases list={H.uni.schedule} /></Mod>
           <Mod tag="A3" title="Scoring rubrics and rules"><Rubric /><h4>Rules and regulations</h4><Ticks list={H.uni.rules} /></Mod>
           <Mod tag="A4" title="Prizes"><Prizes list={H.prizes} /><h4>Judges</h4><div className="grid people"><People list={H.judges} /></div></Mod>
-          <div className="full" id="register-hackathon"><RegForm kind="uni-hackathon" /></div>
+          <div className="full" id="register-hackathon"><RegMeta d={CV.dates.hackathonDay} what="The hackathon" /><RegForm kind="uni-hackathon" /></div>
           <div className="full" id="submit"><SubmitForm /></div>
           <Mod tag="A7" title="Project repositories" full>
             {H.uni.repos.length
@@ -107,7 +108,7 @@ const Undergrad = () => {
           <Mod tag="B2" title="Tentative schedule"><Phases list={C.schedule} /></Mod>
           <Mod tag="B3" title="Scoring rubrics and rules"><Ticks list={C.scoring} /><h4>Rules and regulations</h4><Ticks list={C.rules} /></Mod>
           <Mod tag="B4" title="Prizes"><Prizes list={C.prizes} /></Mod>
-          <div className="full" id="register-ctf"><RegForm kind="ctf" /></div>
+          <div className="full" id="register-ctf"><RegMeta d={CV.dates.ctfDay} what="The CTF" /><RegForm kind="ctf" /></div>
           <Mod tag="B6" title="Get ready"><p>Set this up before the day so you can start straight away.</p><Ticks list={C.checklist} /></Mod>
           <Mod tag="B7" title="Practise first">
             <p>Free sites to warm up on. Suggested picks, the Technical team may change them.</p>
@@ -148,12 +149,12 @@ const PreU = () => {
             ))}
           </div>
         </Mod>
-        <Mod tag="2D" title="Information and guidelines">
+        <Mod tag="2D" title="Information and guidelines" full>
           <Ticks list={S.guidelines} />
           <h4>Rules and regulations</h4><Ticks list={S.rules} />
-          <h4>Key dates</h4><p>Registration opens <Tbc /></p><p>Registration closes <Tbc /></p><p style={{ margin: 0 }}>Hackathon day <Tbc /></p>
+          <h4>Key dates</h4><p>Registration opens <Tbc /></p><p>Registration closes on 6 Mar 2027 <Tbc>tentative</Tbc></p><p style={{ margin: 0 }}>Hackathon day on {fmtDate(CV.dates.preuDay.at)} <Tbc>tentative</Tbc></p>
         </Mod>
-        <div id="register-preu"><RegForm kind="preu" track={track} onTrack={setTrack} /></div>
+        <div className="full" id="register-preu"><RegMeta d={CV.dates.preuDay} what="The mini hackathon" /><RegForm kind="preu" track={track} onTrack={setTrack} /></div>
         <Mod tag="2F" title="How projects are judged"><Rubric /></Mod>
         <Mod tag="2G" title="Prizes and judges"><Prizes list={CV.hackathon.prizes} /><div className="grid people"><People list={CV.hackathon.judges} /></div></Mod>
         <Mod tag="2H" title="Spotlight" full><Spotlight /></Mod>
@@ -184,7 +185,7 @@ const Tour = () => {
           <p className="note">Tour dates <Tbc /></p>
         </Mod>
         <Mod tag="3B" title="Tentative workshop flow">
-          <p>About 70 minutes. This plan is a draft from High Com's notes and may still change.</p>
+          <p>The plan from the team's wireframe. Timings are TBC and it may still change.</p>
           <Agenda />
         </Mod>
         <Mod tag="3C" title="Tour route map, 4 states" full id="map">
@@ -204,16 +205,17 @@ const Tour = () => {
             <div className="station-detail" aria-live="polite">
               <span className="note">{s.title} of {stops.length}</span>
               <h3>{s.state}</h3>
-              <p>Target schools: {s.school.replace(" TBC", "")} <Tbc /></p>
-              <p>Date: <Val v={s.date} /></p>
+              <p className="note" style={{ margin: "0 0 6px" }}>Target schools, placeholders until Logistics confirms <Tbc /></p>
+              <ul className="ticks">{s.schools.map((x) => <li key={x}>{x}</li>)}</ul>
+              <p style={{ marginTop: 12 }}>Date: <Val v={s.date} /></p>
             </div>
           </div>
           <p className="note" style={{ margin: "10px 0 0" }}>Sample stations until Logistics confirms the schools. The blue line is the planned order of the tour.</p>
         </Mod>
-        <Mod tag="3D" title="What to bring" id="bring"><Ticks list={CV.workshopChecklist} /></Mod>
-        <Mod tag="3E" title="Workshop materials"><p>Slides and files to download after your session.</p><Materials /></Mod>
+        <Mod tag="3D" title="Workshop materials"><p>Slides and files to download after your session.</p><Materials /></Mod>
+        <Mod tag="3E" title="Simple guidelines" id="bring"><Ticks list={CV.workshopChecklist} /></Mod>
         <Mod tag="3F" title="Speakers" full><div className="grid people"><People list={CV.speakers} /></div></Mod>
-        <div className="full" id="register-workshop"><RegForm kind="workshop" /></div>
+        <div className="full" id="register-workshop"><RegMeta d={CV.dates.kickoff} what="The tour" /><RegForm kind="workshop" /></div>
         <Mod tag="3H" title="Photo gallery" full><div className="domain-lock"><Lock /><p>Photos from each tour stop will be added here after the first workshop.</p></div></Mod>
       </div>
     </div>
@@ -266,12 +268,15 @@ export const SeriesWindow = () => {
             <div className="win-dots"><i></i><i></i><i></i><span>{series ? SERIES[series].title : "select_a_series.exe"}</span></div>
             {series && <button type="button" className="win-reset" onClick={reset}>Show all 3 series</button>}
           </div>
-          {series && (
-            <div className="win-task">
-              <span className="note">Switch to</span>
-              {SERIES_KEYS.filter((k) => k !== series).map((k) => <button type="button" key={k} onClick={() => open(k)}>{SERIES[k].name}</button>)}
-            </div>
-          )}
+          <div className="win-split">
+          <nav className="win-side" aria-label="Series">
+            {SERIES_KEYS.map((k, i) => (
+              <button type="button" key={k} className={`side-btn${series === k ? " selected" : ""}`} aria-current={series === k ? "true" : undefined} onClick={() => open(k)}>
+                <span className="side-num">0{i + 1}</span>
+                <span><b>{SERIES[k].name}</b><small>{SERIES[k].short}</small></span>
+              </button>
+            ))}
+          </nav>
           <div className="win-body" ref={body}>
             {!series && (
               <div className="float-grid">
@@ -288,6 +293,7 @@ export const SeriesWindow = () => {
             {series === "undergrad" && <Undergrad />}
             {series === "preu" && <PreU />}
             {series === "tour" && <Tour />}
+          </div>
           </div>
         </div>
       </div>

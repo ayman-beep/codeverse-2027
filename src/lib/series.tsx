@@ -6,10 +6,10 @@ import { reduceMotion } from "./gsap";
 export type SeriesKey = "undergrad" | "preu" | "tour";
 export type Comp = "hackathon" | "ctf";
 
-export const SERIES: Record<SeriesKey, { name: string; title: string; blurb: string; aud: "school" | "uni" }> = {
-  undergrad: { name: "CodeVerse Undergraduate", title: "codeverse_undergraduate.exe", blurb: "Internal Hackathon and CTF for UM undergraduates", aud: "uni" },
-  preu: { name: "CodeVerse Pre-U", title: "codeverse_pre-u.exe", blurb: "Mini hackathon for Pre-U and high school students", aud: "school" },
-  tour: { name: "CodeVerse Workshop Tour", title: "codeverse_workshop_tour.exe", blurb: "Computer Science tour of high schools in 4 states", aud: "school" }
+export const SERIES: Record<SeriesKey, { name: string; title: string; blurb: string; short: string; aud: "school" | "uni" }> = {
+  undergrad: { name: "CodeVerse Undergraduate", title: "codeverse_undergraduate.exe", blurb: "Internal Hackathon and CTF for UM undergraduates", short: "UM students only", aud: "uni" },
+  preu: { name: "CodeVerse Pre-U", title: "codeverse_pre-u.exe", blurb: "Mini hackathon for Pre-U and high school students", short: "Mini hackathon", aud: "school" },
+  tour: { name: "CodeVerse Workshop Tour", title: "codeverse_workshop_tour.exe", blurb: "Computer Science tour of high schools in 4 states", short: "Malaysia school tour", aud: "school" }
 };
 export const SERIES_KEYS = Object.keys(SERIES) as SeriesKey[];
 

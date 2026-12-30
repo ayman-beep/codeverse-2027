@@ -28,7 +28,9 @@ export type Activity = {
   /** CND's poster, e.g. "/img/posters/workshop.jpg" in public/. Until then a placeholder poster shows. */
   poster?: string;
 };
-export type Stop = { slug: string; title: string; school: string; state: string; lon: number; lat: number; date: Maybe };
+export type Stop = { slug: string; title: string; school: string; schools: string[]; state: string; lon: number; lat: number; date: Maybe };
+/** One stop on the full event timeline, in date order. */
+export type TimelineEvent = { start: string; end?: string; label: string; name: string; detail: string; series: "undergrad" | "preu" | "tour" | "all"; href: string };
 export type Phase = { name: string; date: Maybe };
 export type ListItem = { id: string; name: string; blurb: string; href: string };
 export type Version = { label: string; list: ListItem[]; words: string[][] };
@@ -40,12 +42,13 @@ export type Repo = { team: string; title: string; url: string };
 export type Content = {
   draftBanner: boolean;
   eventEnded: boolean;
-  dates: { kickoff: EventDate; domainReveal: EventDate; finale: EventDate; registrationCloses: EventDate | null };
+  dates: { kickoff: EventDate; domainReveal: EventDate; preuDay: EventDate; ctfDay: EventDate; hackathonDay: EventDate; finale: EventDate; registrationCloses: EventDate | null; sponsorClose: EventDate | null };
   links: Record<"whatsappGroup" | "instagram" | "tiktok" | "linkedin" | "discord" | "email" | "sprEmail" | "sponsorDeck" | "merch" | "ctfPlatform", string | null>;
   stats: { label: string; value: Maybe }[];
   announcements: { date: Maybe; text: string }[];
   activities: Activity[];
   timeline: { name: string; start: string; end: string; placeholder?: boolean; for?: Aud }[];
+  events: TimelineEvent[];
   workshops: Stop[];
   workshopIntro: string;
   tourRoad: [number, number][];
@@ -64,7 +67,9 @@ export type Content = {
   packages: { name: string; perks: string[] }[];
   sponsors: Sponsor[];
   committee: Department[];
+  leads: Person[];
   faq: Record<Aud, { q: string; a: string }[]>;
+  topFaq: { q: string; a: string }[];
   versions: Record<Aud, Version>;
   spotlight: { finalists: string[]; winners: Winner[] };
 };
@@ -82,8 +87,14 @@ export const CV: Content = {
   dates: {
     kickoff: { at: "2027-02-20T00:00:00+08:00", label: "CodeVerse 2027 kicks off", tentative: true },
     domainReveal: { at: "2027-02-22T00:00:00+08:00", label: "Undergrad hackathon domain reveal", tentative: true },
+    preuDay: { at: "2027-03-13T08:00:00+08:00", label: "CodeVerse Pre-U mini hackathon", tentative: true },
+    ctfDay: { at: "2027-03-20T08:00:00+08:00", label: "UM undergraduate CTF day", tentative: true },
+    hackathonDay: { at: "2027-03-26T08:00:00+08:00", label: "UM internal hackathon", tentative: true },
     finale: { at: "2027-03-27T23:59:00+08:00", label: "Last day of the master timeline", tentative: true },
-    registrationCloses: null // TBC by PNP
+    registrationCloses: null, // TBC by PNP
+    // When the sponsorship application period closes (SPR). Until then the
+    // sponsors section shows the deck; after it, the sponsor logos.
+    sponsorClose: null
   },
 
   links: {
@@ -125,9 +136,9 @@ export const CV: Content = {
     {
       id: "school-hackathon",
       for: "school",
-      kind: "Hackathon", tagline: "Your first hackathon, three tracks",
+      kind: "Hackathon", tagline: "Your first hackathon, two tracks",
       name: "Pre-U & School Hackathon",
-      blurb: "A beginner-friendly mini hackathon for school and Pre-U students, with three tracks.",
+      blurb: "A beginner-friendly mini hackathon for school and Pre-U students, with an Explorer track and a Builder track.",
       href: "series:preu",
       date: "TBC", venue: "TBC", time: "TBC"
     },
@@ -154,19 +165,30 @@ export const CV: Content = {
   // Master timeline, 20 Feb to 27 Mar 2027 (tentative). Each phase is a
   // placeholder block until PNP sends the dates.
   timeline: [
-    { name: "Workshop Tour", start: "2027-02-20", end: "2027-03-06", placeholder: true, for: "school" },
-    { name: "Pre-U & School Hackathon", start: "2027-03-06", end: "2027-03-13", placeholder: true, for: "school" },
-    { name: "Undergrad Hackathon", start: "2027-02-22", end: "2027-03-20", placeholder: true, for: "uni" },
-    { name: "Internal CTF", start: "2027-03-20", end: "2027-03-27", placeholder: true, for: "uni" }
+    { name: "Workshop Tour", start: "2027-02-20", end: "2027-03-07", placeholder: true },
+    { name: "Pre-U Mini Hackathon", start: "2027-03-06", end: "2027-03-13", placeholder: true },
+    { name: "Undergrad Hackathon", start: "2027-02-22", end: "2027-03-27", placeholder: true },
+    { name: "Internal CTF", start: "2027-03-20", end: "2027-03-20", placeholder: true }
+  ],
+
+  // Every event in date order, from the team's 8-section wireframe (tentative).
+  events: [
+    { start: "2027-02-20", label: "20 Feb, day 1", name: "CodeVerse kick-off and Selangor tour", detail: "Opening announcement, and Workshop Tour station 1 at Selangor schools.", series: "tour", href: "series:tour#map" },
+    { start: "2027-02-22", label: "22 Feb", name: "Hackathon domain reveal", detail: "The UM internal hackathon domain unlocks in the Undergraduate series.", series: "undergrad", href: "series:undergrad/hackathon" },
+    { start: "2027-02-27", end: "2027-02-28", label: "27 to 28 Feb", name: "Workshop Tour: Penang", detail: "Computer Science and hackathon intro workshops at Penang schools.", series: "tour", href: "series:tour#map" },
+    { start: "2027-03-06", end: "2027-03-07", label: "6 to 7 Mar", name: "Workshop Tour: Johor and Pahang", detail: "Outreach stops in Johor and Pahang, and the Pre-U registration deadline.", series: "tour", href: "series:tour#map" },
+    { start: "2027-03-13", label: "13 Mar", name: "CodeVerse Pre-U mini hackathon", detail: "Pre-U and school teams build and pitch in the Explorer and Builder tracks.", series: "preu", href: "series:preu" },
+    { start: "2027-03-20", label: "20 Mar", name: "UM undergraduate CTF day", detail: "The internal Jeopardy-style CTF for UM undergraduate teams.", series: "undergrad", href: "series:undergrad/ctf" },
+    { start: "2027-03-26", end: "2027-03-27", label: "26 to 27 Mar, finale", name: "UM internal hackathon and closing", detail: "The 24-hour hackathon, final pitching, prize giving and closing ceremony.", series: "undergrad", href: "series:undergrad/hackathon" }
   ],
 
   // Workshop Tour stations: the four states from the team's wireframe, in its
   // order. Map coordinates are longitude/latitude. Schools come from Logistics.
   workshops: [
-    { slug: "stop-1", title: "Station 1", school: "Schools TBC", state: "Selangor", lon: 101.52, lat: 3.07, date: TBC },
-    { slug: "stop-2", title: "Station 2", school: "Schools TBC", state: "Penang", lon: 100.33, lat: 5.41, date: TBC },
-    { slug: "stop-3", title: "Station 3", school: "Schools TBC", state: "Johor", lon: 103.6, lat: 1.6, date: TBC },
-    { slug: "stop-4", title: "Station 4", school: "Schools TBC", state: "Pahang", lon: 103.33, lat: 3.82, date: TBC }
+    { slug: "stop-1", title: "Station 1", school: "Schools TBC", schools: ["SMK Damansara Utama", "SMK Subang Jaya", "SAM Bestari"], state: "Selangor", lon: 101.52, lat: 3.07, date: "20 to 22 Feb 2027 (tentative)" },
+    { slug: "stop-2", title: "Station 2", school: "Schools TBC", schools: ["Penang Free School", "SMJK Chung Ling", "SMK Bukit Jambul"], state: "Penang", lon: 100.33, lat: 5.41, date: "27 to 28 Feb 2027 (tentative)" },
+    { slug: "stop-3", title: "Station 3", school: "Schools TBC", schools: ["Maktab Sultan Abu Bakar", "SMK Infant Jesus Convent", "SMK Taman Universiti"], state: "Johor", lon: 103.6, lat: 1.6, date: "6 Mar 2027 (tentative)" },
+    { slug: "stop-4", title: "Station 4", school: "Schools TBC", schools: ["SMK Abdul Rahman Talib", "SMK Sultan Abu Bakar", "SBP Integrasi Kuantan"], state: "Pahang", lon: 103.33, lat: 3.82, date: "7 Mar 2027 (tentative)" }
   ],
   workshopIntro: "The PEKOM committee visits high schools across Malaysia to run Computer Science workshops, introduce hackathons and share the pathways into Universiti Malaya.",
   // Points along the North-South Expressway, north to south. The blue route on
@@ -181,23 +203,25 @@ export const CV: Content = {
 
   // What a workshop session covers. Draft from High Com's Dec 9 notes,
   // still being discussed by the Technical team.
+  // Workshop flow from the team's 8-section wireframe. Minutes TBC.
   workshopAgenda: [
-    { mins: 15, name: "What is Computer Science?", detail: "What you learn in CS, future tech careers, and how AI works in simple terms. A short intro to hackathons." },
-    { mins: 20, name: "AI in action", detail: "Live demos of useful AI tools, tied to the two Pre-U hackathon tracks." },
-    { mins: 30, name: "Hands-on build", detail: "Sketch an idea on paper in groups, research it online, then use AI (for example Gemini Canvas) to make the final product, such as a small game." },
-    { mins: 5, name: "Show and tell", detail: "Each group shows what they made." }
+    { mins: 0, name: "Ice breaking", detail: "A quick game to get every team talking." },
+    { mins: 0, name: "CS and hackathon intro", detail: "What you learn in Computer Science, future tech careers, how AI works in simple terms, and what a hackathon is." },
+    { mins: 0, name: "Hands-on mini activity", detail: "Teams sketch an idea, research it online, then use AI tools to build a small product, such as a game." },
+    { mins: 0, name: "UM sharing and Q&A", detail: "Studying Computer Science at Universiti Malaya, PEKOM, and your questions." }
   ],
 
+  // Simple guidelines from the team's 8-section wireframe
   workshopChecklist: [
-    "A laptop with a charger (one per group is fine)",
-    "A Google account, to try the AI tools",
-    "Paper and a pen for sketching ideas",
-    "Anything else the speakers ask for (TBC)"
+    "Form a team of 4 participants.",
+    "Bring a handphone for the interactive activities.",
+    "Bring at least one PC or laptop for each team."
   ],
 
   workshopMaterials: [
-    { name: "Workshop slides", file: null },
-    { name: "Hands-on activity sheet", file: null }
+    { name: "Slide deck and intro to hackathons (PDF)", file: null },
+    { name: "Hands-on CS activity starter kit", file: null },
+    { name: "UM Computer Science and PEKOM info booklet", file: null }
   ],
 
   speakers: [
@@ -214,14 +238,13 @@ export const CV: Content = {
         "Secondary school students",
         "Team size TBC"
       ],
-      // Tracks from the team's wireframe. Descriptions come from the CP team's proposal.
+      // The two tracks from the team's 8-section wireframe
       tracks: [
-        { name: "Web & App", detail: "Description and level TBC." },
-        { name: "AI & Data", detail: "Description and tools TBC." },
-        { name: "Social Impact", detail: "Description and problem focus TBC." }
+        { name: "Explorer (non-tech)", detail: "Idea pitching, with a no-code and design thinking focus." },
+        { name: "Builder (tech)", detail: "A technical prototype, with a coding focus." }
       ],
       guidelines: [
-        "Mentors help every team during the hackathon (details TBC).",
+        "Mentors support every team during the hackathon (details TBC).",
         "Submission format TBC.",
         "Key dates TBC."
       ],
@@ -342,6 +365,28 @@ export const CV: Content = {
     { dept: "Sponsorship & PR (SPR)", people: [TBC, TBC] }
   ],
 
+  // The 4 key roles shown first on the committee board (team's wireframe)
+  leads: [
+    { name: TBC, role: "Event Director" },
+    { name: TBC, role: "Deputy Director" },
+    { name: TBC, role: "Technical and CTF Lead" },
+    { name: TBC, role: "Outreach and Tour Lead" }
+  ],
+
+  // Top 10 questions. A draft until High Com picks the final 10.
+  topFaq: [
+    { q: "Who can join CodeVerse Undergraduate, and who can join CodeVerse Pre-U?", a: "CodeVerse Undergraduate is only for Universiti Malaya undergraduate students. CodeVerse Pre-U is open to Pre-U, matriculation and secondary school students." },
+    { q: "Is there a registration fee?", a: "Answer TBC from High Com: fees, any deposit, and what participants get." },
+    { q: "Do I need an account to register?", a: "No. Each series has its own form on this page, with no login." },
+    { q: "Do I need to know how to code?", a: "Not for the Pre-U Explorer track, which is about ideas and design. The Builder track and the undergraduate events expect some coding. Details TBC from the Technical team." },
+    { q: "How big can a team be?", a: "Workshop Tour teams have 4 people. Team sizes for the hackathons and the CTF are TBC from the Technical team." },
+    { q: "What should students prepare for the Workshop Tour?", a: "Form a team of 4, bring a handphone, and bring at least one PC or laptop per team. The materials are in the Workshop Tour series." },
+    { q: "Which schools does the Workshop Tour visit?", a: "Selangor, Penang, Johor and Pahang. The schools on the map are placeholders until Logistics confirms them." },
+    { q: "When is the hackathon domain revealed?", a: "On 22 February 2027 (tentative). It unlocks in the Undergraduate series." },
+    { q: "How do we submit our hackathon project?", a: "Use the project form in the Undergraduate series, with your GitHub repository link." },
+    { q: "How can my company sponsor CodeVerse?", a: "See the sponsorship section for the deck and the enquiry form to the Sponsorship & PR team." }
+  ],
+
   faq: {
     school: [
       { q: "Do I need an account to register?", a: "No. Registration is one form on this page, with no login." },
@@ -366,8 +411,8 @@ export const CV: Content = {
       label: "School / Pre-U",
       list: [
         { id: "workshop", name: "Workshop Tour", blurb: "We visit secondary schools and Pre-U centres with a hands-on session on Computer Science and AI.", href: "series:tour" },
-        { id: "school-hackathon", name: "Pre-U Hackathon", blurb: "A beginner-friendly mini hackathon with three tracks, made for school and Pre-U students.", href: "series:preu" },
-        { id: "bring", name: "What to bring", blurb: "The checklist for the workshop: a laptop, a Google account, paper and a pen.", href: "series:tour#bring" },
+        { id: "school-hackathon", name: "Pre-U Hackathon", blurb: "A beginner-friendly mini hackathon with an Explorer and a Builder track, made for school and Pre-U students.", href: "series:preu" },
+        { id: "bring", name: "What to bring", blurb: "The workshop guidelines: a team of 4, a handphone and one laptop per team.", href: "series:tour#bring" },
         { id: "schedule", name: "Schedule", blurb: "Tour stops, hackathon day and every date in one place.", href: "#schedule" },
         { id: "faq", name: "Questions", blurb: "Answers for students, parents and teachers.", href: "#faq" }
       ],

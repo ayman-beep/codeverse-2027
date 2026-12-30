@@ -68,9 +68,9 @@ export const Spotlight = () => {
 
 export const Agenda = () => (
   <div className="sticker agenda">
-    {CV.workshopAgenda.map((r) => (
+    {CV.workshopAgenda.map((r, i) => (
       <div className="agenda-row" key={r.name}>
-        <div className="mins">{r.mins}<small>minutes</small></div>
+        <div className="mins">{r.mins || String(i + 1).padStart(2, "0")}<small>{r.mins ? "minutes" : "step, time TBC"}</small></div>
         <div><h3>{r.name}</h3><p style={{ margin: 0 }}>{r.detail}</p></div>
       </div>
     ))}

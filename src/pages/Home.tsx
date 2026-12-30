@@ -2,15 +2,16 @@ import { useEffect, useRef, useState, type CSSProperties, type FormEvent, type R
 import { Byte } from "../components/Byte";
 import { Byte3D } from "../components/Byte3D";
 import { Posters } from "../components/Posters";
+import { CommitteeBoard, CountdownCarousel, FullTimeline, sponsorOpen } from "../components/Sections";
+import logoCi from "../assets/img/codeverse-logo-ci.webp";
 import { RoleSurvey, SeriesWindow } from "../components/SeriesWindow";
 import { Ticks } from "../components/Shared";
-import { Countdown, DateText } from "../components/Countdown";
 import { HeroArt } from "../components/Decor";
 import { Jump } from "../components/Jump";
 import { Planet } from "../components/Planet";
 import { TourMap } from "../components/TourMap";
 import { WarpGrid } from "../components/WarpGrid";
-import { CV, type Aud, type Sponsor } from "../data/content";
+import { CV, type Sponsor } from "../data/content";
 import { useAudience } from "../lib/audience";
 import { isTbc, Tbc, Val } from "../lib/format";
 import { gsap, reduceMotion, ScrollTrigger, useGSAP } from "../lib/gsap";
@@ -93,16 +94,14 @@ const Hero = () => {
           </div>
         ))}
         <div className="hero-side">
+          <img className="hero-logo" src={logoCi} alt="CodeVerse 2027 logo" />
           <p className="hosted">Hosted by PEKOM, the Computer Club of Universiti Malaya</p>
           <p data-for="school">A Workshop Tour that comes to your school, then a hackathon made for school and Pre-U students.</p>
           <p data-for="uni">An undergrad hackathon and an internal CTF at FSKTM, plus the Workshop Tour our committee runs in schools.</p>
           <div className="row"><Jump className="btn" to="survey">Register</Jump><Jump className="btn light" to="series">The series</Jump></div>
         </div>
         <div className="hero-foot">
-          <div>
-            <p className="count-label">Kick-off on <DateText k="kickoff" /></p>
-            <Countdown at={CV.dates.kickoff.at} />
-          </div>
+          <CountdownCarousel />
           <div className="place" data-for="school">On tour</div><div className="place" data-for="uni">FSKTM UM</div>
         </div>
       </div>
@@ -313,12 +312,11 @@ const Team = () => {
 
 /* ---------- master timeline ---------- */
 const Timeline = () => {
-  const { aud } = useAudience();
   const t0 = new Date("2027-02-20").getTime(), span = new Date("2027-03-27").getTime() - t0;
   return (
-    <div className="tl" id="timeline">
+    <div className="tl" id="master-timeline">
       <div className="tl-axis"><span></span><div><span>20 Feb</span><span>27 Feb</span><span>6 Mar</span><span>13 Mar</span><span>20 Mar</span><span>27 Mar</span></div></div>
-      {CV.timeline.filter((r) => !r.for || r.for === aud).map((r) => {
+      {CV.timeline.map((r) => {
         const a = (new Date(r.start).getTime() - t0) / span * 100, b = (new Date(r.end).getTime() - t0) / span * 100;
         return (
           <div className="tl-row" key={r.name}><b>{r.name}</b>
@@ -396,9 +394,6 @@ const Board = () => (
   </div>
 );
 
-const FaqBlock = ({ aud }: { aud: Aud }) => (
-  <>{CV.faq[aud].map((f) => <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>)}</>
-);
 
 export const Home = () => {
   const page = useRef<HTMLDivElement>(null);
@@ -435,15 +430,12 @@ export const Home = () => {
       </div>
 
       <Strip />
-      <RoleSurvey />
-      <SeriesWindow />
       <Events />
-
       <section className="venue">
         <div className="wrap"><h2 className="venue-title" data-reveal=""><span>20 Feb to 27 Mar</span><span>FSKTM, Universiti Malaya</span></h2></div>
         <div className="venue-img" id="venue-img">
           <div className="ph-box">Venue photo from CND <Tbc /></div>
-          <Jump className="btn sky venue-btn" to="schedule">Dates and venues</Jump>
+          <Jump className="btn sky venue-btn" to="timeline">Dates and venues</Jump>
           <div className="venue-copy"><span className="note">CodeVerse 2027<br />The venue</span><p>The undergrad hackathon is planned at the Faculty of Computer Science and Information Technology, Universiti Malaya, in Kuala Lumpur, and the Workshop Tour goes out to schools. Other venues are TBC.</p></div>
         </div>
       </section>
@@ -465,18 +457,84 @@ export const Home = () => {
         </div>
       </section>
 
-      <section className="band">
+      <RoleSurvey />
+      <SeriesWindow />
+
+      <section className="band" id="timeline">
         <div className="wrap">
-          <div className="section-head"><h2>Master timeline</h2><Jump className="btn light" to="schedule">Full schedule</Jump></div>
+          <div className="section-head"><h2 data-reveal="">Full timeline</h2><p className="note">Every event, in date order</p></div>
+          <FullTimeline />
+          <div className="section-head" style={{ marginTop: 80 }}><div><h3 className="no-split" style={{ textTransform: "uppercase" }}>Master timeline</h3><p className="lead">20 February to 27 March 2027, by event.</p></div></div>
           <Timeline />
           <p className="note" style={{ marginTop: 20 }}>Striped bars are placeholders until PNP confirms each event's dates</p>
           <div id="schedule"><Posters /></div>
         </div>
       </section>
 
-      <section className="band alt" style={{ paddingBlock: "clamp(56px,7vw,96px)" }}>
+      <section className="band" style={{ paddingBlock: "0 clamp(56px,7vw,96px)" }}>
         <div className="wrap statement"><span className="note">Announcements</span>
           <div className="reminders">{CV.announcements.map((a, i) => <div className="reminder" key={i}><b><Val v={a.date} /></b><span>{a.text}</span></div>)}</div>
+        </div>
+      </section>
+
+      <section className="band alt dots" id="sponsors">
+        <div className="wrap">
+          <div className="section-head"><h2 data-reveal="">Become</h2><h2 data-reveal="">a partner</h2></div>
+          {sponsorOpen() ? (
+            <>
+              <div className="statement" style={{ marginBottom: 56 }}><span className="note">Sponsorship is open</span><div><p style={{ maxWidth: "46ch" }}>Put your organisation in front of school, Pre-U and university students who are starting out in computing. The deck has the packages and what each one gets you.</p>
+                <div className="row">
+                  {CV.links.sponsorDeck
+                    ? <a className="btn" href={CV.links.sponsorDeck} target="_blank" rel="noopener">Open the sponsorship deck</a>
+                    : <span className="btn off">Sponsorship deck <Tbc /></span>}
+                  <Jump className="btn light" to="spr-form">Email the sponsorship team</Jump>
+                </div>
+              </div></div>
+              <div className="deck-card sticker">
+                <div className="deck-cover"><span className="note">CodeVerse 2027</span><b>Sponsorship deck</b><span className="note">From the Sponsorship & PR team <Tbc /></span></div>
+                <div>
+                  <div className="section-head" id="packages" style={{ margin: 0 }}><div><h3 className="no-split" style={{ textTransform: "uppercase" }}>Sponsorship packages</h3><p className="lead">A short overview. The full details are in the deck.</p></div></div>
+                  <div className="grid">{CV.packages.map((p, i) => <div className={`sticker ${i === 1 ? "purple" : ""}`} key={p.name}><h3>{p.name}</h3><Ticks list={p.perks} /></div>)}</div>
+                </div>
+              </div>
+              <p className="note" style={{ marginTop: 24 }}>Sponsor logos replace the deck here once applications close{CV.dates.sponsorClose ? ` on ${CV.dates.sponsorClose.label}` : ""}. Closing date <Tbc /></p>
+              <div style={{ marginTop: 40, maxWidth: 860 }}><SprForm /></div>
+            </>
+          ) : (
+            <>
+              <PartnerGroups />
+              <div style={{ marginTop: 48, maxWidth: 860 }}><SprForm /></div>
+            </>
+          )}
+        </div>
+      </section>
+
+      <section className="band alt" id="committee">
+        <div className="wrap">
+          <div className="section-head"><h2 data-reveal="">Committee board</h2><p className="note">The team behind CodeVerse 2027</p></div>
+          <CommitteeBoard>
+            <Team />
+            <div className="section-head" style={{ marginTop: 64 }}><div><h3 className="no-split" style={{ textTransform: "uppercase" }}>Every department</h3><p className="lead">Names, positions and photos come from the Creative & Design team.</p></div></div>
+            <Board />
+          </CommitteeBoard>
+        </div>
+      </section>
+
+      <section className="band" id="faq">
+        <div className="wrap statement" style={{ alignItems: "end" }}>
+          <h2 data-reveal=""><span style={{ display: "block" }}>Got</span><span style={{ display: "block", paddingLeft: ".5em" }}>questions?</span></h2>
+          <div className="q-links">
+            <Jump to="faq-list"><span className="note">Read</span><b>The top 10</b></Jump>
+            <span><span className="note">Message</span><b>WhatsApp group <Tbc /></b></span>
+            <Jump to="footer"><span className="note">Contact</span><b>Email and socials</b></Jump>
+            <div className="byte-says"><Byte pose="idea" /><p>&gt; stuck? Byte reads every question in the FAQ.</p></div>
+          </div>
+        </div>
+        <div className="wrap faq" id="faq-list" style={{ maxWidth: 860, marginTop: 72 }}>
+          <h3 className="no-split" style={{ fontSize: 30 }}>Top 10 questions</h3>
+          {CV.topFaq.map((f) => <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>)}
+          <p className="note">A draft list until High Com picks the final 10.</p>
+          <p className="note">Still stuck? Contact details are in the footer.</p>
         </div>
       </section>
 
@@ -487,51 +545,7 @@ export const Home = () => {
         </div>
       </section>
 
-      <section className="band alt dots" id="sponsors">
-        <div className="wrap">
-          <div className="section-head"><h2 data-reveal="">Become</h2><h2 data-reveal="">a partner</h2></div>
-          <div className="statement" style={{ marginBottom: 64 }}><span></span><div><p style={{ maxWidth: "46ch" }}>Put your organisation in front of school, Pre-U and university students who are starting out in computing. The sponsorship team will share the packages.</p>
-            <div className="row">
-              <Jump className="btn light" to="packages">Sponsorship packages</Jump>
-              {CV.links.sponsorDeck
-                ? <a className="btn light" href={CV.links.sponsorDeck} target="_blank" rel="noopener">Open the sponsorship deck</a>
-                : <span className="btn light off">Sponsorship deck <Tbc /></span>}
-            </div>
-          </div></div>
-          <PartnerGroups />
-          <div className="section-head" id="packages" style={{ marginTop: 72 }}><div><h3 className="no-split" style={{ textTransform: "uppercase" }}>Sponsorship packages</h3><p className="lead">A short overview. The full details are in the deck.</p></div></div>
-          <div className="grid">{CV.packages.map((p, i) => <div className={`sticker ${i === 1 ? "purple" : ""}`} key={p.name}><h3>{p.name}</h3><Ticks list={p.perks} /></div>)}</div>
-          <div style={{ marginTop: 48, maxWidth: 860 }}><SprForm /></div>
-        </div>
-      </section>
-
-      <section className="band alt" id="committee">
-        <div className="wrap">
-          <div className="section-head"><h2 data-reveal="">Meet the team</h2><Jump className="btn light" to="committee-board">Meet the committee</Jump></div>
-          <Team />
-          <div className="section-head" style={{ marginTop: 80 }}><div><h3 className="no-split" style={{ textTransform: "uppercase" }}>Committee board</h3><p className="lead">The High Committee and every department behind CodeVerse 2027. Names, positions and photos come from the Creative & Design team.</p></div></div>
-          <Board />
-        </div>
-      </section>
-
-      <section className="band" id="faq">
-        <div className="wrap statement" style={{ alignItems: "end" }}>
-          <h2 data-reveal=""><span style={{ display: "block" }}>Got</span><span style={{ display: "block", paddingLeft: ".5em" }}>questions?</span></h2>
-          <div className="q-links">
-            <Jump to="faq-list"><span className="note">Read</span><b>The FAQ</b></Jump>
-            <span><span className="note">Message</span><b>WhatsApp group <Tbc /></b></span>
-            <span><span className="note">Email</span><b>Contact address <Tbc /></b></span>
-            <div className="byte-says"><Byte pose="idea" /><p>&gt; stuck? Byte reads every question in the FAQ.</p></div>
-          </div>
-        </div>
-        <div className="wrap faq" id="faq-list" style={{ maxWidth: 860, marginTop: 72 }}>
-          <div data-for="school"><h3 className="no-split" style={{ fontSize: 30 }}>School / Pre-U</h3><FaqBlock aud="school" /></div>
-          <div data-for="uni"><h3 className="no-split" style={{ fontSize: 30 }}>Undergrad</h3><FaqBlock aud="uni" /></div>
-          <p className="note">Still stuck? Contact details are in the footer.</p>
-        </div>
-      </section>
-
-      <section className="band violet cta-band">
+      <section className="band violet cta-band" id="contact">
         <div className="wrap statement" style={{ alignItems: "start" }}>
           <p style={{ color: "#d9d3ff", fontSize: 15, maxWidth: "30ch" }}>Registration takes one form, with no account. Pick a workshop, a hackathon or the CTF.</p>
           <div>
@@ -541,6 +555,13 @@ export const Home = () => {
           <Byte pose="cheer" className="cta-byte" />
         </div>
       </section>
+
+
+
+
+
+
+
     </div>
   );
 };
