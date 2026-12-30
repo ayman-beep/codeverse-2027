@@ -3,7 +3,6 @@ import { Byte } from "../components/Byte";
 import { Byte3D } from "../components/Byte3D";
 import { Posters } from "../components/Posters";
 import { CommitteeBoard, CountdownCarousel, FullTimeline } from "../components/Sections";
-import logoCi from "../assets/img/codeverse-logo-ci.webp";
 import { SeriesWindow } from "../components/SeriesWindow";
 import { Ticks } from "../components/Shared";
 import { HeroArt } from "../components/Decor";
@@ -94,8 +93,6 @@ const Hero = () => {
           </div>
         ))}
         <div className="hero-side">
-          <img className="hero-logo" src={logoCi} alt="CodeVerse 2027 logo" />
-          <p className="hosted">Hosted by PEKOM, the Computer Club of Universiti Malaya</p>
           <p data-for="school">A Workshop Tour that comes to your school, then a hackathon made for school and Pre-U students.</p>
           <p data-for="uni">An undergrad hackathon and an internal CTF at FSKTM, plus the Workshop Tour our committee runs in schools.</p>
           <div className="row"><Jump className="btn" to="survey">Register</Jump><Jump className="btn light" to="series">The series</Jump></div>
