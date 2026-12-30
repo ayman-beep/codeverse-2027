@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type RefObject } from "react";
 import logoCi from "../assets/img/codeverse-logo-ci.webp";
 import markCi from "../assets/img/codeverse-mark-ci.webp";
+import pekomLogo from "../assets/img/pekom-logo.webp";
 import { CV } from "../data/content";
 import { useAudience } from "../lib/audience";
 import { Go } from "../lib/series";
@@ -45,7 +46,7 @@ const Header = () => {
       {CV.draftBanner && <div className="draft-strip">Draft site. Anything marked TBC is a placeholder until the department responsible confirms it.</div>}
       <header className="site-head">
         <div className="wrap head-in">
-          <Go className="brand" to="#home"><img src={markCi} alt="CodeVerse home" /><span>CodeVerse 2027<br />× PEKOM UM<br />FSKTM, UM</span></Go>
+          <Go className="brand" to="#home"><img src={markCi} alt="CodeVerse home" /><span className="brand-x" aria-hidden="true">×</span><img className="brand-pekom" src={pekomLogo} alt="PEKOM UM" /><span>CodeVerse 2027<br />FSKTM, UM</span></Go>
           <nav className={`nav${open ? " open" : ""}`} id="nav" aria-label="Main" onClick={() => setOpen(false)}>
             {NAV.map((n) => <Go key={n.to} to={n.to} className={cur === n.to.slice(1) ? "active" : undefined} aria-current={cur === n.to.slice(1) ? "true" : undefined}>{n.label}</Go>)}
             <Go className="nav-cta" to="#survey">Register</Go>
@@ -64,7 +65,7 @@ const Footer = () => {
       <div className="wrap">
         <div className="foot-big">
           <div className="wm">CodeVerse</div>
-          <img className="foot-logo" src={logoCi} alt="CodeVerse logo" loading="lazy" />
+          <div className="foot-logos"><img className="foot-logo" src={logoCi} alt="CodeVerse logo" loading="lazy" /><div><span className="note">Hosted by</span><img className="foot-pekom" src={pekomLogo} alt="PEKOM, the Computer Club of Universiti Malaya" loading="lazy" /></div></div>
           <p>CodeVerse 2027 by PEKOM, the Computer Club of Universiti Malaya. Organised by students of the Faculty of Computer Science and Information Technology (FSKTM).</p>
         </div>
         <div className="foot-contact">

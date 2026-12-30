@@ -236,3 +236,16 @@ label.check input { flex: none; width: 20px; height: 20px; margin: 2px 0 0; acce
 .mod.full .ticks { columns: 2; column-gap: 40px; }
 .mod.full .ticks li { break-inside: avoid; }
 @media (max-width: 760px) { .track-grid { grid-template-columns: 1fr; } .mod.full .ticks { columns: 1; } }
+
+/* PEKOM logo beside CodeVerse's */
+.brand .brand-pekom { width: auto; height: 20px; aspect-ratio: auto; }
+.brand .brand-x { font: 400 14px/1 var(--mono); color: var(--muted); }
+.hero-logos { display: flex; align-items: center; gap: 14px; margin: 0 0 14px; }
+.hero-logos .hero-logo { margin: 0; }
+.hero-logos span { font: 400 20px/1 var(--mono); color: rgba(237,230,255,.7); }
+.hero-logos .hero-pekom { height: clamp(26px, 2.6vw, 36px); width: auto; }
+.foot-logos { display: flex; align-items: center; gap: clamp(20px, 3vw, 44px); flex-wrap: wrap; }
+.foot-logos > div { display: grid; gap: 10px; }
+.foot-pekom { height: clamp(34px, 3.4vw, 50px); width: auto; }
+.pgroup .logo .pekom-mark { height: 30px; width: auto; }
+@media (max-width: 640px) { .brand .brand-pekom { height: 16px; } }
