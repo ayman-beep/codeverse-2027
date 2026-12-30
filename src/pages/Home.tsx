@@ -79,7 +79,7 @@ const Hero = () => {
   return (
     <section className="hero" id="home" ref={ref}>
       <Planet />
-      <Byte3D pose="wave" className="hero-byte" />
+      <Byte3D pose="wave" className="hero-byte" afterPlanet />
       <div className="wrap hero-copy">
         {(["school", "uni"] as const).map((a) => (
           <div key={a} data-for={a} style={{ display: "contents" }}>

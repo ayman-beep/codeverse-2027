@@ -3,55 +3,13 @@
 // blue-to-magenta ring and small sparkles from the logo.
 // Drag (or use the arrow keys) to turn it.
 import * as THREE from "three";
-import surfaceUrl from "../assets/img/planet-surface.jpg";
+import surfaceUrl from "../assets/img/planet-surface.webp";
 
 // Logo colours
 const C = {
   core: "#140c3e", deep: "#24157a", violet: "#4a2bb8", magenta: "#b23be0", pink: "#d65cf0",
   cyan: "#4cc3ff", sky: "#8fd0ff", ice: "#e6f4ff"
 };
-
-// Swirling bands for the planet's surface, drawn once onto a canvas.
-function planetTexture(): THREE.CanvasTexture {
-  const W = 2048, H = 1024;
-  const c = document.createElement("canvas");
-  c.width = W; c.height = H;
-  const g = c.getContext("2d")!;
-  const bg = g.createLinearGradient(0, 0, 0, H);
-  bg.addColorStop(0, C.deep); bg.addColorStop(0.5, C.core); bg.addColorStop(1, C.deep);
-  g.fillStyle = bg; g.fillRect(0, 0, W, H);
-
-  let seed = 11;
-  const rnd = () => ((seed = (seed * 9301 + 49297) % 233280) / 233280);
-  const palette = [C.cyan, C.sky, C.violet, C.magenta, C.pink, C.violet, C.cyan, C.magenta];
-  g.globalCompositeOperation = "lighter";
-  for (let k = 0; k < 46; k++) {
-    const col = palette[k % palette.length];
-    const base = rnd() * H;
-    const amp = 80 + rnd() * 220;
-    const f = 1 + Math.floor(rnd() * 2);       // whole waves so the band wraps cleanly
-    const ph = rnd() * Math.PI * 2;
-    const width = 6 + rnd() * 34;
-    g.beginPath();
-    for (let x = 0; x <= W; x += 8) {
-      const y = base + amp * Math.sin((x / W) * Math.PI * 2 * f + ph) + 40 * Math.sin((x / W) * Math.PI * 8 + ph * 2);
-      x === 0 ? g.moveTo(x, y) : g.lineTo(x, y);
-    }
-    g.strokeStyle = col;
-    g.globalAlpha = 0.18 + rnd() * 0.32;
-    g.lineWidth = width;
-    g.shadowColor = col; g.shadowBlur = 30;
-    g.stroke();
-    // thin bright edge on some bands, like the logo's glossy streaks
-    if (k % 3 === 0) { g.globalAlpha = 0.55; g.lineWidth = 2.5; g.strokeStyle = C.ice; g.shadowBlur = 12; g.stroke(); }
-  }
-  g.globalAlpha = 1; g.shadowBlur = 0; g.globalCompositeOperation = "source-over";
-  const t = new THREE.CanvasTexture(c);
-  t.colorSpace = THREE.SRGBColorSpace;
-  t.wrapS = THREE.RepeatWrapping;
-  t.anisotropy = 4;
-  return t;
-}
 
 // Four-point sparkle
 function sparkleTexture(): THREE.CanvasTexture {
@@ -69,11 +27,26 @@ function sparkleTexture(): THREE.CanvasTexture {
   return new THREE.CanvasTexture(c);
 }
 
-/** Builds the planet inside `box` and returns a function that tears it down. */
-export function startPlanet(box: HTMLElement, hint: HTMLElement | null): () => void {
+/** Decodes the surface picture off the main thread where the browser can. */
+function loadSurface(): Promise<THREE.Texture> {
+  if ("createImageBitmap" in window) {
+    return fetch(surfaceUrl)
+      .then((r) => r.blob())
+      .then((b) => createImageBitmap(b, { imageOrientation: "flipY" }))
+      .then((bmp) => { const t = new THREE.Texture(bmp); t.flipY = false; t.needsUpdate = true; return t; });
+  }
+  return new THREE.TextureLoader().loadAsync(surfaceUrl);
+}
+
+/**
+ * Builds the planet inside `box` and returns a function that tears it down.
+ * The still picture stays on screen until the surface is decoded and the
+ * shaders are ready, then the 3D planet fades in, so the first frames don't stall.
+ */
+export function startPlanet(box: HTMLElement, hint: HTMLElement | null, onReady?: () => void): () => void {
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  const renderer = new THREE.WebGLRenderer({ antialias: devicePixelRatio < 2, alpha: true, powerPreference: "high-performance" });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
@@ -96,14 +69,8 @@ export function startPlanet(box: HTMLElement, hint: HTMLElement | null): () => v
   const R = 1.55;
   // surface painted from the logo itself (see scripts/make-planet-texture.py);
   // the drawn swirl is used until the picture has loaded
-  const planetMat = new THREE.MeshStandardMaterial({ map: planetTexture(), emissive: 0xffffff, emissiveIntensity: 0.8, roughness: 0.32, metalness: 0.1 });
-  planetMat.emissiveMap = planetMat.map;
-  new THREE.TextureLoader().load(surfaceUrl, (tex) => {
-    tex.colorSpace = THREE.SRGBColorSpace;
-    tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
-    planetMat.map = tex; planetMat.emissiveMap = tex; planetMat.needsUpdate = true;
-  });
-  const planet = new THREE.Mesh(new THREE.SphereGeometry(R, 160, 112), planetMat);
+  const planetMat = new THREE.MeshStandardMaterial({ color: 0x24157a, emissive: 0xffffff, emissiveIntensity: 0.8, roughness: 0.32, metalness: 0.1 });
+  const planet = new THREE.Mesh(new THREE.SphereGeometry(R, 128, 88), planetMat);
   planet.rotation.z = -0.3; // undo the system tilt so the swirl faces you as in the logo
   const spinner = new THREE.Group();
   spinner.add(planet);
@@ -199,9 +166,11 @@ export function startPlanet(box: HTMLElement, hint: HTMLElement | null): () => v
   const ro = new ResizeObserver(resize);
   ro.observe(box);
   const fallback = box.querySelector<HTMLElement>(".planet-fallback");
-  if (fallback) fallback.style.display = "none";
-  box.prepend(renderer.domElement);
+  const cv = renderer.domElement;
+  cv.classList.add("planet-canvas");
+  box.prepend(cv);
   resize();
+  let dead = false, live = false;
 
   // drag to spin, with a little inertia
   let dragging = false, lx = 0, ly = 0, vy = 0;
@@ -225,7 +194,7 @@ export function startPlanet(box: HTMLElement, hint: HTMLElement | null): () => v
     else if (e.key === "ArrowDown") system.rotation.x = Math.min(0.9, system.rotation.x + step);
     else return;
     e.preventDefault(); hideHint();
-    if (reduce) renderer.render(scene, camera);
+    if (reduce && live) renderer.render(scene, camera);
   };
   box.addEventListener("pointerdown", down);
   box.addEventListener("pointermove", move);
@@ -238,7 +207,7 @@ export function startPlanet(box: HTMLElement, hint: HTMLElement | null): () => v
   io.observe(box);
 
   const clock = new THREE.Clock();
-  renderer.setAnimationLoop(() => {
+  const frame = () => {
     if (!visible) return;
     const t = clock.getElapsedTime();
     if (!dragging) { vy += (idle - vy) * 0.03; spinner.rotation.y += vy; }
@@ -251,9 +220,35 @@ export function startPlanet(box: HTMLElement, hint: HTMLElement | null): () => v
       sparks.forEach((m) => { const k = 0.7 + 0.3 * Math.sin(t * 2 + m.userData.ph); m.scale.setScalar(m.userData.s * k); });
     }
     renderer.render(scene, camera);
-  });
+  };
+
+  // get everything onto the graphics card first, then show it
+  loadSurface()
+    .then((tex) => {
+      if (dead) return;
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+      planetMat.color.set(0xffffff);
+      planetMat.map = tex; planetMat.emissiveMap = tex; planetMat.needsUpdate = true;
+      renderer.initTexture(tex);
+    })
+    .catch(() => { /* the plain purple planet still shows */ })
+    .then(() => (dead ? undefined : renderer.compileAsync(scene, camera)))
+    .then(() => {
+      if (dead) return;
+      renderer.render(scene, camera);
+      requestAnimationFrame(() => {
+        if (dead) return;
+        live = true;
+        box.classList.add("planet-live");
+        if (fallback) setTimeout(() => { if (!dead) fallback.style.display = "none"; }, 700);
+        renderer.setAnimationLoop(frame);
+        onReady?.();
+      });
+    });
 
   return () => {
+    dead = true;
     renderer.setAnimationLoop(null);
     ro.disconnect();
     io.disconnect();
@@ -275,5 +270,6 @@ export function startPlanet(box: HTMLElement, hint: HTMLElement | null): () => v
     renderer.dispose();
     renderer.domElement.remove();
     if (fallback) fallback.style.display = "";
+    box.classList.remove("planet-live");
   };
 }
