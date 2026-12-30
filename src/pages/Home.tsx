@@ -4,6 +4,7 @@ import { Byte3D } from "../components/Byte3D";
 import { Posters } from "../components/Posters";
 import { CommitteeBoard, CountdownCarousel, FullTimeline } from "../components/Sections";
 import { SeriesWindow } from "../components/SeriesWindow";
+import { EvPanel, hasPanel } from "../components/EvPanels";
 import { Ticks } from "../components/Shared";
 import { HeroArt } from "../components/Decor";
 import { Jump } from "../components/Jump";
@@ -206,9 +207,11 @@ const Events = () => {
               </li>
             ))}
           </ul>
-          <div className={`ev-art${e.id === "workshop" ? " has-map" : ""}`} ref={art}>
+          <div className={`ev-art${e.id === "workshop" || hasPanel(e.id) ? " has-map" : ""}${hasPanel(e.id) ? " has-panel" : ""}`} ref={art}>
             {e.id === "workshop" ? (
               <Go key="map" className="ev-map" to="series:tour#map" aria-label="See the Workshop Tour route"><TourMap compact /><span className="ev-map-cta">See the tour route</span></Go>
+            ) : hasPanel(e.id) ? (
+              <div key={e.id} className="ep-wrap"><EvPanel id={e.id} /></div>
             ) : (
               <svg key={e.id} viewBox="0 0 200 200" fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={ART[e.id] ?? ""} /></svg>
             )}

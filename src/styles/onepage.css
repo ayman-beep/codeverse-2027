@@ -278,3 +278,86 @@ label.check input { flex: none; width: 20px; height: 20px; margin: 2px 0 0; acce
   .side-btn b { font-size: 12px; }
   .side-btn small { display: none; }
 }
+
+/* ---------- "Your CodeVerse" pictures: a small live window for each row ---------- */
+.ep-wrap { position: absolute; inset: 0; }
+.ev-map.ep { position: absolute; inset: 0; padding: 18px; gap: 14px; color: var(--lilac); }
+.ep-win { width: 100%; height: 100%; min-height: 0; display: grid; grid-template-rows: auto minmax(0, 1fr); border: 1px solid rgba(237, 230, 255, .16); border-radius: 12px; background: linear-gradient(160deg, rgba(123, 47, 247, .22), rgba(18, 6, 31, .6)); overflow: hidden; text-align: left; }
+.ep-bar { display: flex; align-items: center; gap: 6px; padding: 10px 12px; border-bottom: 1px solid rgba(237, 230, 255, .12); font: 400 12px/1 var(--mono); letter-spacing: .04em; color: var(--muted); }
+.ep-bar i { width: 9px; height: 9px; border-radius: 50%; background: var(--magenta); }
+.ep-bar i:nth-child(2) { background: var(--e-violet); } .ep-bar i:nth-child(3) { background: var(--mint); }
+.ep-bar span { margin-left: 6px; min-width: 0; overflow-wrap: anywhere; }
+.ep-body { display: flex; flex-direction: column; justify-content: center; gap: 14px; padding: 18px; min-height: 0; overflow: hidden; }
+.ep-kicker { font: 400 12px/1.2 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--mint); }
+.ep-big { font: 400 clamp(44px, 5vw, 68px)/.9 var(--display); text-transform: uppercase; color: #fff; }
+.ep-tracks { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.ep-track { display: grid; gap: 8px; padding: 12px; border-radius: 10px; border: 1px dashed var(--line); background: rgba(18, 6, 31, .55); }
+.ep-track b { font-size: 14px; line-height: 1.2; color: #fff; }
+.ep-track.alt { border-style: solid; border-color: var(--mint); }
+.ep-glyph { font: 400 22px/1 var(--display); color: var(--magenta); }
+.ep-track.alt .ep-glyph { color: var(--mint); }
+.ep-row { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--muted); }
+.ep-heads { display: inline-flex; flex: none; }
+.ep-heads i { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--void); margin-left: -6px; background: linear-gradient(135deg, var(--e-violet), var(--magenta)); animation: ep-pop 2.4s ease-in-out infinite; }
+.ep-heads i:first-child { margin-left: 0; }
+.ep-heads i:nth-child(even) { background: linear-gradient(135deg, var(--mint), var(--e-violet)); }
+@keyframes ep-pop { 0%, 70%, 100% { translate: 0 0; } 80% { translate: 0 -4px; } }
+.ep-clock { display: flex; gap: 8px; }
+.ep-clock span { flex: 1; display: grid; justify-items: center; gap: 4px; padding: 8px 4px; border-radius: 8px; background: rgba(18, 6, 31, .7); border: 1px solid rgba(237, 230, 255, .1); }
+.ep-clock b { font: 400 26px/1 var(--display); color: #fff; font-variant-numeric: tabular-nums; }
+.ep-clock small { font: 400 10px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.ep-checks { display: grid; gap: 12px; }
+.ep-check { display: flex; align-items: center; gap: 14px; padding: 14px; border-radius: 10px; background: rgba(18, 6, 31, .55); border: 1px solid rgba(237, 230, 255, .1); animation: ep-in .6s both; position: relative; }
+.ep-check b { font-size: 16px; color: #fff; }
+.ep-check svg { width: 34px; height: 34px; flex: none; fill: none; stroke: var(--mint); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.ep-check::after { content: ""; margin-left: auto; width: 20px; height: 20px; flex: none; border-radius: 5px; background: var(--mint) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3.2 3L15 7' fill='none' stroke='%2312061F' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% no-repeat; }
+@keyframes ep-in { from { opacity: 0; translate: 0 10px; } to { opacity: 1; translate: 0 0; } }
+.ep-steps { display: grid; gap: 0; position: relative; }
+.ep-step { display: grid; grid-template-columns: 14px 64px minmax(0, 1fr); align-items: baseline; gap: 10px; padding: 7px 0; position: relative; }
+.ep-step i { width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--muted); align-self: center; background: var(--void); position: relative; z-index: 1; }
+.ep-step:not(:last-child)::before { content: ""; position: absolute; left: 6px; top: 50%; height: 100%; width: 2px; background: rgba(237, 230, 255, .14); }
+.ep-step small { font: 400 11px/1.2 var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.ep-step b { font-size: 13px; line-height: 1.25; font-weight: 500; color: var(--lilac); }
+.ep-step.done { opacity: .5; }
+.ep-step.next i { border-color: var(--mint); background: var(--mint); box-shadow: 0 0 0 4px rgba(92, 225, 185, .25); animation: ep-pulse 1.6s ease-in-out infinite; }
+.ep-step.next small, .ep-step.next b { color: #fff; }
+@keyframes ep-pulse { 50% { box-shadow: 0 0 0 7px rgba(92, 225, 185, 0); } }
+.ep-chat { display: flex; flex-direction: column; gap: 10px; }
+.ep-msg { align-self: flex-start; max-width: 88%; padding: 10px 14px; border-radius: 14px 14px 14px 4px; background: rgba(18, 6, 31, .75); border: 1px solid rgba(237, 230, 255, .12); font-size: 14px; line-height: 1.35; color: #fff; animation: ep-in .5s both; }
+.ep-msg.me { align-self: flex-end; border-radius: 14px 14px 4px 14px; background: var(--mint); color: var(--void); border-color: var(--mint); font-weight: 500; }
+.ep-typing { align-self: flex-end; display: flex; gap: 4px; padding: 6px 10px; }
+.ep-typing i { width: 6px; height: 6px; border-radius: 50%; background: var(--mint); animation: ep-dot 1.2s ease-in-out infinite; }
+.ep-typing i:nth-child(2) { animation-delay: .15s; } .ep-typing i:nth-child(3) { animation-delay: .3s; }
+@keyframes ep-dot { 0%, 60%, 100% { opacity: .3; translate: 0 0; } 30% { opacity: 1; translate: 0 -3px; } }
+.ep-lock { display: grid; gap: 6px; padding: 16px; border-radius: 10px; border: 1px dashed var(--magenta); background: rgba(255, 46, 196, .08); }
+.ep-locked { font: 400 18px/1.2 var(--mono); color: #fff; overflow-wrap: anywhere; }
+.ep-lock small { font: 400 12px/1 var(--mono); letter-spacing: .05em; text-transform: uppercase; color: var(--magenta); }
+.ep-term { display: grid; gap: 8px; padding: 14px; border-radius: 10px; background: #0a0312; font: 400 14px/1.4 var(--mono); color: var(--lilac); overflow-wrap: anywhere; }
+.ep-term .ok { color: var(--mint); }
+.ep-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.ep-chips em { font-style: normal; font-size: 11px; letter-spacing: .05em; text-transform: uppercase; padding: 4px 8px; border-radius: 999px; border: 1px solid var(--line); color: var(--lilac); }
+.ep-cursor { animation: ep-blink 1s steps(1) infinite; color: var(--mint); }
+@keyframes ep-blink { 50% { opacity: 0; } }
+.ep-padlock { width: 76px; height: 76px; align-self: center; fill: none; stroke: var(--magenta); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.ep-form { display: grid; gap: 10px; }
+.ep-form > span:not(.ep-send) { display: grid; gap: 4px; padding: 10px 12px; border-radius: 8px; background: rgba(18, 6, 31, .7); border: 1px solid rgba(237, 230, 255, .12); }
+.ep-form small { font: 400 10px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.ep-form b { font: 400 14px/1.3 var(--mono); color: #fff; overflow-wrap: anywhere; }
+.ep-send { justify-self: start; padding: 10px 18px; border-radius: 999px; background: var(--magenta); color: var(--void); font: 500 12px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+@media (prefers-reduced-motion: reduce) { .ep-heads i, .ep-check, .ep-msg, .ep-typing i, .ep-step.next i, .ep-cursor { animation: none; } }
+@media (max-width: 960px) { .ep-big { font-size: 44px; } .ep-body { gap: 10px; padding: 14px; } .ep-clock b { font-size: 20px; } }
+/* on narrow screens a panel sets its own height, so nothing inside it gets cut */
+@media (max-width: 960px) {
+  /* one fixed height for every row's picture, so the list below never jumps while you scroll */
+  .ev-art { aspect-ratio: auto; height: 440px; }
+  .ev-map.ep { padding: 12px; gap: 10px; }
+  .ep-body { padding: 12px; gap: 10px; }
+  .ep-step { padding: 5px 0; }
+}
+/* desktop: a bigger, taller picture column so each window has room */
+@media (min-width: 961px) {
+  .events { grid-template-columns: minmax(150px, .9fr) minmax(0, 2.3fr) minmax(320px, 1.6fr); }
+  .ev-art { aspect-ratio: 4 / 5; }
+  .ev-map.ep { padding: 14px; gap: 12px; }
+  .ep-body { padding: 16px; gap: 12px; }
+}
