@@ -29,6 +29,7 @@ export type Activity = {
   poster?: string;
 };
 export type Stop = { slug: string; title: string; school: string; state: string; lon: number; lat: number; date: Maybe };
+export type Phase = { name: string; date: Maybe };
 export type ListItem = { id: string; name: string; blurb: string; href: string };
 export type Version = { label: string; list: ListItem[]; words: string[][] };
 export type Sponsor = { name: string; url: string; logo: string; past?: boolean };
@@ -40,25 +41,26 @@ export type Content = {
   draftBanner: boolean;
   eventEnded: boolean;
   dates: { kickoff: EventDate; domainReveal: EventDate; finale: EventDate; registrationCloses: EventDate | null };
-  links: Record<"whatsappGroup" | "instagram" | "tiktok" | "linkedin" | "email" | "sprEmail" | "sponsorDeck" | "merch" | "ctfPlatform", string | null>;
+  links: Record<"whatsappGroup" | "instagram" | "tiktok" | "linkedin" | "discord" | "email" | "sprEmail" | "sponsorDeck" | "merch" | "ctfPlatform", string | null>;
   stats: { label: string; value: Maybe }[];
   announcements: { date: Maybe; text: string }[];
   activities: Activity[];
   timeline: { name: string; start: string; end: string; placeholder?: boolean; for?: Aud }[];
   workshops: Stop[];
+  workshopIntro: string;
   tourRoad: [number, number][];
   workshopAgenda: { mins: number; name: string; detail: string }[];
   workshopChecklist: string[];
   workshopMaterials: { name: string; file: string | null }[];
   speakers: Person[];
   hackathon: {
-    school: { tracks: { name: string; detail: string }[]; rules: string[] };
-    uni: { rules: string[]; domains: string[]; repos: Repo[] };
+    school: { intro: string; eligibility: string[]; tracks: { name: string; detail: string }[]; guidelines: string[]; rules: string[] };
+    uni: { intro: string; facts: { label: string; value: Maybe }[]; schedule: Phase[]; rules: string[]; domains: string[]; repos: Repo[] };
     rubric: { name: string; weight: number | null }[];
     prizes: { place: string; prize: Maybe }[];
     judges: Person[];
   };
-  ctf: { rules: string[]; checklist: string[]; tutorials: { name: string; url: string }[]; creators: Person[] };
+  ctf: { intro: string; categories: string[]; schedule: Phase[]; scoring: string[]; rules: string[]; prizes: { place: string; prize: Maybe }[]; checklist: string[]; tutorials: { name: string; url: string }[]; creators: Person[] };
   packages: { name: string; perks: string[] }[];
   sponsors: Sponsor[];
   committee: Department[];
@@ -92,6 +94,7 @@ export const CV: Content = {
     email: null, // official contact email (Publicity)
     sprEmail: null, // SPR team email for sponsor enquiries
     sponsorDeck: null, // sponsorship proposal / deck link (SPR)
+    discord: null, // Discord server invite (TBC)
     merch: null, // merchandise link (Logistics)
     ctfPlatform: null // the external CTF platform link (Technical)
   },
@@ -116,16 +119,16 @@ export const CV: Content = {
       kind: "Workshop", tagline: "CodeVerse comes to your school",
       name: "Workshop Tour",
       blurb: "We visit secondary schools and Pre-U centres with a hands-on session on Computer Science, AI and building something real.",
-      href: "/workshops",
+      href: "series:tour",
       date: "TBC", venue: "Partner schools (list from Logistics)", time: "TBC"
     },
     {
       id: "school-hackathon",
       for: "school",
-      kind: "Hackathon", tagline: "Your first hackathon, two tracks",
+      kind: "Hackathon", tagline: "Your first hackathon, three tracks",
       name: "Pre-U & School Hackathon",
-      blurb: "A beginner-friendly hackathon for school and Pre-U students, with two tracks.",
-      href: "/hackathon?aud=school",
+      blurb: "A beginner-friendly mini hackathon for school and Pre-U students, with three tracks.",
+      href: "series:preu",
       date: "TBC", venue: "TBC", time: "TBC"
     },
     {
@@ -134,7 +137,7 @@ export const CV: Content = {
       kind: "Hackathon", tagline: "Build around a domain revealed on 22 Feb",
       name: "Undergrad Hackathon",
       blurb: "Teams of undergraduates build a working project. The domain is revealed on 22 Feb (tentative).",
-      href: "/hackathon?aud=uni",
+      href: "series:undergrad/hackathon",
       date: "TBC", venue: "FSKTM, Universiti Malaya", time: "TBC"
     },
     {
@@ -143,7 +146,7 @@ export const CV: Content = {
       kind: "CTF", tagline: "Find the flags, beat the clock",
       name: "Internal CTF",
       blurb: "A capture-the-flag security challenge for undergraduates, with a prep checklist and tutorials before the day.",
-      href: "/ctf",
+      href: "series:undergrad/ctf",
       date: "TBC", venue: "TBC", time: "TBC"
     }
   ],
@@ -157,14 +160,15 @@ export const CV: Content = {
     { name: "Internal CTF", start: "2027-03-20", end: "2027-03-27", placeholder: true, for: "uni" }
   ],
 
-  // Workshop Tour stops. Each stop gets its own page at /workshops/<slug>.
-  // Map coordinates are longitude/latitude. Schools come from Logistics.
+  // Workshop Tour stations: the four states from the team's wireframe, in its
+  // order. Map coordinates are longitude/latitude. Schools come from Logistics.
   workshops: [
-    { slug: "stop-1", title: "Tour stop 1", school: "School TBC", state: "Pulau Pinang", lon: 100.33, lat: 5.41, date: TBC },
-    { slug: "stop-2", title: "Tour stop 2", school: "School TBC", state: "Perak", lon: 101.08, lat: 4.6, date: TBC },
-    { slug: "stop-3", title: "Tour stop 3", school: "School TBC", state: "Selangor", lon: 101.52, lat: 3.07, date: TBC },
-    { slug: "stop-4", title: "Tour stop 4", school: "School TBC", state: "Johor", lon: 103.6, lat: 1.6, date: TBC }
+    { slug: "stop-1", title: "Station 1", school: "Schools TBC", state: "Selangor", lon: 101.52, lat: 3.07, date: TBC },
+    { slug: "stop-2", title: "Station 2", school: "Schools TBC", state: "Penang", lon: 100.33, lat: 5.41, date: TBC },
+    { slug: "stop-3", title: "Station 3", school: "Schools TBC", state: "Johor", lon: 103.6, lat: 1.6, date: TBC },
+    { slug: "stop-4", title: "Station 4", school: "Schools TBC", state: "Pahang", lon: 103.33, lat: 3.82, date: TBC }
   ],
+  workshopIntro: "The PEKOM committee visits high schools across Malaysia to run Computer Science workshops, introduce hackathons and share the pathways into Universiti Malaya.",
   // Points along the North-South Expressway, north to south. The blue route on
   // the tour map follows these between stops, so it looks like a road journey.
   // Stops in Sabah or Sarawak are joined with a dashed flight line instead.
@@ -204,9 +208,22 @@ export const CV: Content = {
 
   hackathon: {
     school: {
+      intro: "CodeVerse Pre-U is a mini hackathon made for beginners and aspiring builders. Pick a track, build with your team and show what you made.",
+      eligibility: [
+        "Pre-U students: Matrikulasi, STPM, Asasi, A-Level and Diploma",
+        "Secondary school students",
+        "Team size TBC"
+      ],
+      // Tracks from the team's wireframe. Descriptions come from the CP team's proposal.
       tracks: [
-        { name: "Track 1 (name TBC)", detail: "Details from the CP team's Pre-U hackathon proposal." },
-        { name: "Track 2 (name TBC)", detail: "Details from the CP team's Pre-U hackathon proposal." }
+        { name: "Web & App", detail: "Description and level TBC." },
+        { name: "AI & Data", detail: "Description and tools TBC." },
+        { name: "Social Impact", detail: "Description and problem focus TBC." }
+      ],
+      guidelines: [
+        "Mentors help every team during the hackathon (details TBC).",
+        "Submission format TBC.",
+        "Key dates TBC."
       ],
       rules: [
         "Open to secondary school and Pre-U students (eligibility details TBC).",
@@ -215,6 +232,20 @@ export const CV: Content = {
       ]
     },
     uni: {
+      intro: "An internal hackathon for Universiti Malaya undergraduates. Teams build a working project around a domain that's revealed on 22 February (tentative).",
+      facts: [
+        { label: "Theme", value: "Domain revealed on 22 Feb" },
+        { label: "Team size", value: TBC },
+        { label: "Who can join", value: "UM undergraduates" }
+      ],
+      schedule: [
+        { name: "Registration", date: TBC },
+        { name: "Opening", date: TBC },
+        { name: "Domain reveal", date: "22 Feb 2027, tentative" },
+        { name: "Hacking phase", date: TBC },
+        { name: "Pitching", date: TBC },
+        { name: "Closing", date: TBC }
+      ],
       rules: [
         "Open to undergraduate students (eligibility details TBC).",
         "Team size TBC.",
@@ -244,6 +275,25 @@ export const CV: Content = {
   },
 
   ctf: {
+    intro: "An internal capture-the-flag contest for Universiti Malaya undergraduates. Solve security puzzles to find hidden flags. The challenges run on a separate CTF platform, linked here.",
+    // Planned categories from the team's wireframe. The final list comes from the Technical team.
+    categories: ["Web", "Crypto", "Pwn", "Forensics", "Reverse"],
+    schedule: [
+      { name: "Briefing", date: TBC },
+      { name: "Jeopardy CTF window", date: TBC },
+      { name: "Writeup submission", date: TBC },
+      { name: "Awards", date: TBC }
+    ],
+    scoring: [
+      "Dynamic scoring: a challenge is worth less as more teams solve it (details TBC).",
+      "Flag format TBC."
+    ],
+    prizes: [
+      { place: "1st place", prize: TBC },
+      { place: "2nd place", prize: TBC },
+      { place: "3rd place", prize: TBC },
+      { place: "First Blood bonus", prize: TBC }
+    ],
     rules: [
       "Internal CTF for undergraduates (eligibility details TBC).",
       "Solo or team play TBC.",
@@ -294,16 +344,16 @@ export const CV: Content = {
 
   faq: {
     school: [
-      { q: "Do I need an account to register?", a: "No. Registration is one form on this site, with no login." },
+      { q: "Do I need an account to register?", a: "No. Registration is one form on this page, with no login." },
       { q: "Do I need to know how to code?", a: "Answer TBC from the Technical team." },
       { q: "Is it free?", a: "Answer TBC from PNP." },
-      { q: "Which schools are on the Workshop Tour?", a: "The list will be on the Workshop page once Logistics confirms it." },
-      { q: "What should I bring to the workshop?", a: "See the preparation checklist on the Workshop page." }
+      { q: "Which schools are on the Workshop Tour?", a: "The list will be in the Workshop Tour series once Logistics confirms it." },
+      { q: "What should I bring to the workshop?", a: "See the preparation checklist in the Workshop Tour series." }
     ],
     uni: [
-      { q: "Do I need an account to register?", a: "No. Registration is one form on this site, with no login." },
-      { q: "When is the hackathon domain revealed?", a: "On 22 February 2027 (tentative). The Hackathon page unlocks it then." },
-      { q: "How do I submit my project?", a: "Use the project submission form, with your GitHub repository link." },
+      { q: "Do I need an account to register?", a: "No. Registration is one form on this page, with no login." },
+      { q: "When is the hackathon domain revealed?", a: "On 22 February 2027 (tentative). The Undergraduate series unlocks it then." },
+      { q: "How do I submit my project?", a: "Use the project submission form in the Undergraduate series, with your GitHub repository link." },
       { q: "Who can join the CTF?", a: "Answer TBC from the Technical team." },
       { q: "How big can a team be?", a: "Answer TBC from the Technical team." }
     ]
@@ -315,22 +365,22 @@ export const CV: Content = {
     school: {
       label: "School / Pre-U",
       list: [
-        { id: "workshop", name: "Workshop Tour", blurb: "We visit secondary schools and Pre-U centres with a hands-on session on Computer Science and AI.", href: "/workshops" },
-        { id: "school-hackathon", name: "Pre-U Hackathon", blurb: "A beginner-friendly hackathon with two tracks, made for school and Pre-U students.", href: "/hackathon?aud=school" },
-        { id: "bring", name: "What to bring", blurb: "The checklist for the workshop: a laptop, a Google account, paper and a pen.", href: "/workshops?at=checklist" },
-        { id: "schedule", name: "Schedule", blurb: "Tour stops, hackathon day and every date in one place.", href: "/schedule" },
-        { id: "faq", name: "Questions", blurb: "Answers for students, parents and teachers.", href: "/faq?aud=school" }
+        { id: "workshop", name: "Workshop Tour", blurb: "We visit secondary schools and Pre-U centres with a hands-on session on Computer Science and AI.", href: "series:tour" },
+        { id: "school-hackathon", name: "Pre-U Hackathon", blurb: "A beginner-friendly mini hackathon with three tracks, made for school and Pre-U students.", href: "series:preu" },
+        { id: "bring", name: "What to bring", blurb: "The checklist for the workshop: a laptop, a Google account, paper and a pen.", href: "series:tour#bring" },
+        { id: "schedule", name: "Schedule", blurb: "Tour stops, hackathon day and every date in one place.", href: "#schedule" },
+        { id: "faq", name: "Questions", blurb: "Answers for students, parents and teachers.", href: "#faq" }
       ],
       words: [["Workshop Tour", "Pre-U Hackathon", "School", "Pre-U"], ["Computer Science", "AI in action", "Tech careers", "Build a game"], ["Sketch it", "Research it", "Build it with AI", "Show it"]]
     },
     uni: {
       label: "Undergrad",
       list: [
-        { id: "uni-hackathon", name: "Undergrad Hackathon", blurb: "Teams build a working project around a domain that's revealed on 22 Feb (tentative).", href: "/hackathon?aud=uni" },
-        { id: "ctf", name: "Internal CTF", blurb: "Security puzzles with hidden flags, plus a prep checklist and practice sites.", href: "/ctf" },
-        { id: "reveal", name: "Domain reveal", blurb: "The hackathon domain unlocks on the Hackathon page, with a countdown until then.", href: "/hackathon?aud=uni" },
-        { id: "submit", name: "Submit a project", blurb: "One form per team with your GitHub repository and demo.", href: "/submit" },
-        { id: "schedule", name: "Schedule", blurb: "Every date, time and venue in one place.", href: "/schedule" }
+        { id: "uni-hackathon", name: "Undergrad Hackathon", blurb: "Teams build a working project around a domain that's revealed on 22 Feb (tentative).", href: "series:undergrad/hackathon" },
+        { id: "ctf", name: "Internal CTF", blurb: "Security puzzles with hidden flags, plus a prep checklist and practice sites.", href: "series:undergrad/ctf" },
+        { id: "reveal", name: "Domain reveal", blurb: "The hackathon domain unlocks in the Undergraduate series, with a countdown until then.", href: "series:undergrad/hackathon" },
+        { id: "submit", name: "Submit a project", blurb: "One form per team with your GitHub repository and demo.", href: "series:undergrad/hackathon#submit" },
+        { id: "schedule", name: "Schedule", blurb: "Every date, time and venue in one place.", href: "#schedule" }
       ],
       words: [["Undergrad Hackathon", "Internal CTF", "FSKTM", "Universiti Malaya"], ["Capture the flag", "Web", "Linux", "Python", "Ship it"], ["Domain reveal", "GitHub", "Judging", "Spotlight"]]
     }

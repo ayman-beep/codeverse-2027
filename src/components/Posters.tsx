@@ -1,7 +1,6 @@
 import { useRef, type CSSProperties } from "react";
-import { Link } from "react-router-dom";
-import { PageHero } from "../components/Shared";
 import { CV, type Activity } from "../data/content";
+import { Go } from "../lib/series";
 import { useAudience } from "../lib/audience";
 import { isTbc, Tbc, Val } from "../lib/format";
 import { gsap, reduceMotion, ScrollTrigger, useGSAP } from "../lib/gsap";
@@ -28,28 +27,28 @@ const Poster = ({ a, big }: { a: Activity; big: boolean }) => (
 
 const Card = ({ a, big, flip }: { a: Activity; big: boolean; flip: boolean }) => (
   <article className={`pc${big ? " pc-big" : ""}${flip ? " pc-flip" : ""}`}>
-    <Link to={a.href} className="pc-link" aria-label={`${a.name} details`}><Poster a={a} big={big} /></Link>
+    <Go to={a.href} className="pc-link" aria-label={`${a.name} details`}><Poster a={a} big={big} /></Go>
     <div className="pc-body">
       <p className="pc-meta"><span>{a.kind}</span><span>{isTbc(a.date) ? <>Date <Tbc /></> : a.date}</span></p>
-      <h3><Link to={a.href}>{a.name}</Link></h3>
+      <h3><Go to={a.href}>{a.name}</Go></h3>
       <p className="pc-tag">{a.tagline}</p>
       <dl>
         <dt>Time</dt><dd><Val v={a.time} /></dd>
         <dt>Venue</dt><dd>{a.venue}</dd>
       </dl>
       <div className="row">
-        <Link className="btn" to={a.href}>Details</Link>
+        <Go className="btn" to={a.href}>Details</Go>
         <span className="btn light off">Tentative PDF <Tbc /></span>
       </div>
     </div>
   </article>
 );
 
-export const Schedule = () => {
+/** Every event for the chosen role as poster cards, rising in as they scroll in. */
+export const Posters = () => {
   const { aud } = useAudience();
   const list = CV.activities.filter((a) => a.for === aud);
   const grid = useRef<HTMLDivElement>(null);
-  // cards rise in one after another as they come into view
   useGSAP(() => {
     if (reduceMotion()) return;
     const cards = gsap.utils.toArray<HTMLElement>(".pc", grid.current);
@@ -59,23 +58,12 @@ export const Schedule = () => {
       onEnter: (b) => gsap.to(b, { autoAlpha: 1, y: 0, duration: 0.8, ease: "power3.out", stagger: 0.12 })
     });
   }, { scope: grid, dependencies: [aud], revertOnUpdate: true });
-
   return (
     <>
-      <PageHero seed={41} byte="point">
-        <span className="chip sky">20 Feb to 27 Mar 2027 <Tbc>tentative</Tbc></span>
-        <h1 style={{ marginTop: 18 }}>Schedule</h1>
-        <p className="lead">Every CodeVerse event for you, in order. The switch at the top shows the events for School / Pre-U or Undergrad.</p>
-      </PageHero>
-      <section className="band alt">
-        <div className="wrap">
-          <div className="section-head"><div><h2>Events</h2><p className="lead">{list.length} events for {CV.versions[aud].label}. Posters, times and venues come from CND and PNP.</p></div></div>
-          <div className="pc-grid" ref={grid} key={aud}>
-            {/* with a few events, each gets a wide row, alternating sides; with more, the rest sit two to a row */}
-            {list.map((a, i) => <Card key={a.id} a={a} big={list.length <= 3 || i === 0} flip={list.length <= 3 && i % 2 === 1} />)}
-          </div>
-        </div>
-      </section>
+      <div className="section-head" style={{ marginTop: 72 }}><div><h3 className="no-split" style={{ textTransform: "uppercase" }}>Events</h3><p className="lead">{list.length} events for {CV.versions[aud].label}. Posters, times and venues come from CND and PNP.</p></div></div>
+      <div className="pc-grid" ref={grid} key={aud}>
+        {list.map((a, i) => <Card key={a.id} a={a} big={list.length <= 3 || i === 0} flip={list.length <= 3 && i % 2 === 1} />)}
+      </div>
     </>
   );
 };

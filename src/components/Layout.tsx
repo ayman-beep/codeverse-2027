@@ -1,49 +1,55 @@
 import { useEffect, useRef, useState, type RefObject } from "react";
-import { Link, NavLink, Outlet, useLocation, useSearchParams } from "react-router-dom";
 import logoCi from "../assets/img/codeverse-logo-ci.webp";
 import markCi from "../assets/img/codeverse-mark-ci.webp";
-import { CV, type Aud } from "../data/content";
+import { CV } from "../data/content";
 import { useAudience } from "../lib/audience";
+import { Go } from "../lib/series";
+import { Home } from "../pages/Home";
 import { Ext, Tbc } from "../lib/format";
 import { gsap, reduceMotion, ScrollTrigger, SplitText, useGSAP } from "../lib/gsap";
-import { titleFor } from "../App";
 
-const NAV: { to: string; label: string; for?: Aud; end?: boolean }[] = [
-  { to: "/", label: "Home", end: true },
-  { to: "/workshops", label: "Workshop", for: "school" },
-  { to: "/hackathon", label: "Hackathon" },
-  { to: "/ctf", label: "CTF", for: "uni" },
-  { to: "/schedule", label: "Schedule" },
-  { to: "/sponsors", label: "Sponsors" },
-  { to: "/committee", label: "Committee" },
-  { to: "/faq", label: "FAQ" }
+// one page: each link jumps to its section, as in the wireframe
+const NAV: { to: string; label: string }[] = [
+  { to: "#home", label: "Home" },
+  { to: "#survey", label: "Who are you" },
+  { to: "#series", label: "Series" },
+  { to: "#schedule", label: "Schedule" },
+  { to: "#sponsors", label: "Sponsors" },
+  { to: "#committee", label: "Committee" },
+  { to: "#faq", label: "FAQ" },
+  { to: "#footer", label: "Contact" }
 ];
 
-const Switch = () => {
-  const { aud, setAud } = useAudience();
-  return (
-    <div className="switch" role="group" aria-label="Show content for">
-      <button type="button" aria-pressed={aud === "school"} onClick={() => setAud("school")}><span className="long">School / Pre-U</span><span className="short">Pre-U</span></button>
-      <button type="button" aria-pressed={aud === "uni"} onClick={() => setAud("uni")}><span className="long">Undergrad</span><span className="short">Uni</span></button>
-    </div>
-  );
+/** Marks the nav link of the section on screen. */
+const useActiveSection = () => {
+  const [cur, setCur] = useState("home");
+  useEffect(() => {
+    const ids = NAV.map((n) => n.to.slice(1));
+    const pick = () => {
+      let at = "home";
+      for (const id of ids) { const el = document.getElementById(id); if (el && el.getBoundingClientRect().top < innerHeight * 0.35) at = id; }
+      setCur(at);
+    };
+    pick();
+    addEventListener("scroll", pick, { passive: true });
+    return () => removeEventListener("scroll", pick);
+  }, []);
+  return cur;
 };
 
 const Header = () => {
   const [open, setOpen] = useState(false);
-  const { pathname } = useLocation();
-  useEffect(() => setOpen(false), [pathname]);
+  const cur = useActiveSection();
   return (
     <>
       {CV.draftBanner && <div className="draft-strip">Draft site. Anything marked TBC is a placeholder until the department responsible confirms it.</div>}
       <header className="site-head">
         <div className="wrap head-in">
-          <Link className="brand" to="/"><img src={markCi} alt="CodeVerse home" /><span>CodeVerse 2027<br />20 Feb to 27 Mar<br />FSKTM, UM</span></Link>
-          <nav className={`nav${open ? " open" : ""}`} id="nav" aria-label="Main">
-            {NAV.map((n) => <NavLink key={n.to} to={n.to} end={n.end} data-for={n.for}>{n.label}</NavLink>)}
-            <NavLink className="nav-cta" to="/register">Register</NavLink>
+          <Go className="brand" to="#home"><img src={markCi} alt="CodeVerse home" /><span>CodeVerse 2027<br />× PEKOM UM<br />FSKTM, UM</span></Go>
+          <nav className={`nav${open ? " open" : ""}`} id="nav" aria-label="Main" onClick={() => setOpen(false)}>
+            {NAV.map((n) => <Go key={n.to} to={n.to} className={cur === n.to.slice(1) ? "active" : undefined} aria-current={cur === n.to.slice(1) ? "true" : undefined}>{n.label}</Go>)}
+            <Go className="nav-cta" to="#survey">Register</Go>
           </nav>
-          <Switch />
           <button className="btn light menu-btn" type="button" aria-expanded={open} aria-controls="nav" onClick={() => setOpen((o) => !o)}>Menu</button>
         </div>
       </header>
@@ -54,16 +60,25 @@ const Header = () => {
 const Footer = () => {
   const L = CV.links;
   return (
-    <footer className="site-foot">
+    <footer className="site-foot" id="footer">
       <div className="wrap">
-        <div className="foot-row"><span>Follow us</span><Ext url={L.instagram}>Instagram</Ext><Ext url={L.tiktok}>TikTok</Ext><Ext url={L.linkedin}>LinkedIn</Ext><Ext url={L.whatsappGroup}>WhatsApp group</Ext><Ext url={L.merch}>Merch</Ext></div>
         <div className="foot-big">
           <div className="wm">CodeVerse</div>
           <img className="foot-logo" src={logoCi} alt="CodeVerse logo" loading="lazy" />
-          <p>Organised by students of the Faculty of Computer Science and Information Technology (FSKTM), Universiti Malaya. Contact: {L.email ?? <Tbc>email TBC</Tbc>}</p>
+          <p>CodeVerse 2027 by PEKOM, the Computer Club of Universiti Malaya. Organised by students of the Faculty of Computer Science and Information Technology (FSKTM).</p>
         </div>
-        <div className="foot-row">{NAV.map((n) => <Link key={n.to} to={n.to}>{n.label}</Link>)}<Link to="/register">Register</Link><Link to="/submit">Submit a project</Link></div>
-        <div className="foot-row" style={{ border: 0 }}><span>2027 CodeVerse, FSKTM UM</span><span>Brand from CND's CodeVerse 2026/2027 corporate identity</span></div>
+        <div className="foot-contact">
+          <div><span className="note">Address</span><p>Faculty of Computer Science and Information Technology, Universiti Malaya, 50603 Kuala Lumpur</p></div>
+          <div><span className="note">Email</span><p>{L.email ?? <Tbc>Email TBC</Tbc>}</p></div>
+          <div><span className="note">Contact</span><p><Tbc>Phone TBC</Tbc></p></div>
+        </div>
+        <div className="socials" aria-label="Follow CodeVerse">
+          <Ext url={L.instagram}>Instagram</Ext><Ext url={L.linkedin}>LinkedIn</Ext><Ext url={L.discord}>Discord</Ext>
+          {L.email ? <a href={`mailto:${L.email}`}>Email</a> : <Ext url={null}>Email</Ext>}
+          <Ext url={L.tiktok}>TikTok</Ext><Ext url={L.whatsappGroup}>WhatsApp group</Ext><Ext url={L.merch}>Merch</Ext>
+        </div>
+        <div className="foot-row">{NAV.map((n) => <Go key={n.to} to={n.to}>{n.label}</Go>)}<Go to="series:undergrad/hackathon#submit">Submit a project</Go></div>
+        <div className="foot-row" style={{ border: 0 }}><span>2027 CodeVerse, PEKOM UM</span><span>Brand from CND's CodeVerse 2026/2027 corporate identity</span></div>
       </div>
     </footer>
   );
@@ -141,32 +156,11 @@ const useLetterReveal = (main: RefObject<HTMLElement | null>, key: string) => {
   }, { scope: main, dependencies: [key], revertOnUpdate: true });
 };
 
-/** Reads ?aud= and ?at= from the address, and scrolls to the top on a new page. */
-const useRouteEffects = () => {
-  const { pathname, search } = useLocation();
-  const [params] = useSearchParams();
-  const { setAud } = useAudience();
-  useEffect(() => {
-    document.title = titleFor(pathname);
-    const aud = params.get("aud");
-    if (aud === "school" || aud === "uni") setAud(aud);
-    const at = params.get("at");
-    window.scrollTo(0, 0);
-    const t = setTimeout(() => {
-      ScrollTrigger.refresh();
-      if (at) document.getElementById(at)?.scrollIntoView({ behavior: reduceMotion() ? "auto" : "smooth" });
-    }, 60);
-    return () => clearTimeout(t);
-  }, [pathname, search]); // eslint-disable-line react-hooks/exhaustive-deps
-};
-
 export const Layout = () => {
   const main = useRef<HTMLElement>(null);
-  const { pathname } = useLocation();
   const { aud } = useAudience();
-  useRouteEffects();
   useGlow();
-  useLetterReveal(main, pathname);
+  useLetterReveal(main, "one-page");
   // the other version's blocks change size when the switch flips
   useEffect(() => { const t = setTimeout(() => ScrollTrigger.refresh(), 30); return () => clearTimeout(t); }, [aud]);
   // pictures load late and push the page down
@@ -179,7 +173,7 @@ export const Layout = () => {
   return (
     <>
       <Header />
-      <main ref={main}><Outlet /></main>
+      <main ref={main}><Home /></main>
       <Footer />
     </>
   );

@@ -1,16 +1,20 @@
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
-import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import { useEffect, useRef, useState, type CSSProperties, type FormEvent, type ReactNode } from "react";
 import { Byte } from "../components/Byte";
+import { Byte3D } from "../components/Byte3D";
+import { Posters } from "../components/Posters";
+import { RoleSurvey, SeriesWindow } from "../components/SeriesWindow";
+import { Ticks } from "../components/Shared";
 import { Countdown, DateText } from "../components/Countdown";
 import { HeroArt } from "../components/Decor";
 import { Jump } from "../components/Jump";
 import { Planet } from "../components/Planet";
 import { TourMap } from "../components/TourMap";
 import { WarpGrid } from "../components/WarpGrid";
-import { CV, type Aud } from "../data/content";
+import { CV, type Aud, type Sponsor } from "../data/content";
 import { useAudience } from "../lib/audience";
 import { isTbc, Tbc, Val } from "../lib/format";
 import { gsap, reduceMotion, ScrollTrigger, useGSAP } from "../lib/gsap";
+import { Go } from "../lib/series";
 
 // line drawings for the event list, one per row id
 const ART: Record<string, string> = {
@@ -30,35 +34,6 @@ const nearestToMiddle = (els: Element[], at = 0.5): number => {
   let best = 0, bd = Infinity;
   els.forEach((el, i) => { const r = el.getBoundingClientRect(); const d = Math.abs(r.top + r.height / 2 - innerHeight * at); if (d < bd) { bd = d; best = i; } });
   return best;
-};
-
-/* ---------- first gate: who are you? ---------- */
-const Gate = () => {
-  const { chosen, setAud } = useAudience();
-  const first = useRef<HTMLButtonElement>(null);
-  const [params] = useSearchParams();
-  const [open, setOpen] = useState(() => !chosen && !params.get("aud"));
-  useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
-    if (open) first.current?.focus();
-    return () => { document.body.style.overflow = ""; };
-  }, [open]);
-  if (!open) return null;
-  const pick = (a: Aud) => { setAud(a); setOpen(false); };
-  return (
-    <div className="gate" id="gate">
-      <div className="gate-in">
-        <Byte pose="wave" />
-        <p className="note">Welcome to CodeVerse 2027</p>
-        <h2 className="no-split">Who are you?</h2>
-        <div className="gate-pick">
-          <button ref={first} type="button" onClick={() => pick("school")}><b>School / Pre-U</b><span>Workshop Tour and the Pre-U Hackathon</span></button>
-          <button type="button" onClick={() => pick("uni")}><b>Undergrad</b><span>Undergrad Hackathon and the internal CTF</span></button>
-        </div>
-        <p className="note">You can switch any time at the top of the page</p>
-      </div>
-    </div>
-  );
 };
 
 /* ---------- hero ---------- */
@@ -102,8 +77,9 @@ const Hero = () => {
     return () => { next?.kill(); wm.removeEventListener("pointerenter", burst); };
   }, { scope: ref, dependencies: [aud] });
   return (
-    <section className="hero" ref={ref}>
+    <section className="hero" id="home" ref={ref}>
       <Planet />
+      <Byte3D pose="wave" className="hero-byte" />
       <div className="wrap hero-copy">
         {(["school", "uni"] as const).map((a) => (
           <div key={a} data-for={a} style={{ display: "contents" }}>
@@ -117,9 +93,10 @@ const Hero = () => {
           </div>
         ))}
         <div className="hero-side">
+          <p className="hosted">Hosted by PEKOM, the Computer Club of Universiti Malaya</p>
           <p data-for="school">A Workshop Tour that comes to your school, then a hackathon made for school and Pre-U students.</p>
           <p data-for="uni">An undergrad hackathon and an internal CTF at FSKTM, plus the Workshop Tour our committee runs in schools.</p>
-          <div className="row"><Link className="btn" to="/register">Register</Link><Jump className="btn light" to="events">The events</Jump></div>
+          <div className="row"><Jump className="btn" to="survey">Register</Jump><Jump className="btn light" to="series">The series</Jump></div>
         </div>
         <div className="hero-foot">
           <div>
@@ -222,24 +199,24 @@ const Events = () => {
         <div className="ev-intro" data-for="uni"><p className="lead">A hackathon, a CTF and everything around them.</p><p>Hover or scroll through the list.</p></div>
         <div className="events">
           <div className="ev-meta" ref={meta} aria-live="polite">
-            <span className="note">{v.label}</span><p>{e.blurb}</p><Link className="btn light" to={e.href}>Details</Link>
+            <span className="note">{v.label}</span><p>{e.blurb}</p><Go className="btn light" to={e.href}>Details</Go>
           </div>
           <ul className="ev-list">
             {v.list.map((x, i) => (
               <li key={`${aud}-${x.id}`}>
-                <Link to={x.href} data-i={i} className={i === cur ? "on" : undefined} onMouseEnter={() => pick(i)} onFocus={() => pick(i)}>{x.name}</Link>
+                <Go to={x.href} data-i={i} className={i === cur ? "on" : undefined} onMouseEnter={() => pick(i)} onFocus={() => pick(i)}>{x.name}</Go>
               </li>
             ))}
           </ul>
           <div className={`ev-art${e.id === "workshop" ? " has-map" : ""}`} ref={art}>
             {e.id === "workshop" ? (
-              <Link key="map" className="ev-map" to="/workshops" aria-label="See the Workshop Tour route"><TourMap compact /><span className="ev-map-cta">See the tour route</span></Link>
+              <Go key="map" className="ev-map" to="series:tour#map" aria-label="See the Workshop Tour route"><TourMap compact /><span className="ev-map-cta">See the tour route</span></Go>
             ) : (
               <svg key={e.id} viewBox="0 0 200 200" fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={ART[e.id] ?? ""} /></svg>
             )}
           </div>
         </div>
-        <div className="row" style={{ justifyContent: "center", marginTop: 48 }}><Link className="btn light" to="/schedule">See the full schedule</Link></div>
+        <div className="row" style={{ justifyContent: "center", marginTop: 48 }}><Jump className="btn light" to="schedule">See the full schedule</Jump></div>
       </div>
     </section>
   );
@@ -283,7 +260,6 @@ const Marquees = () => {
 /* ---------- team: names light up as you scroll, photo follows ---------- */
 const Team = () => {
   const team = CV.committee;
-  const navigate = useNavigate();
   const [cur, setCur] = useState(0);
   const sec = useRef<HTMLDivElement>(null);
   const photo = useRef<HTMLDivElement>(null);
@@ -320,7 +296,7 @@ const Team = () => {
             <button type="button" className={i === cur ? "on" : undefined} data-i={i}
               // a real mouse move highlights a name; scrolling under a still mouse doesn't
               onPointerMove={(e) => { if (e.pointerType === "mouse" && (e.movementX || e.movementY)) setCur(i); }}
-              onFocus={() => setCur(i)} onClick={() => navigate("/committee")}>{t.dept}</button>
+              onFocus={() => setCur(i)} onClick={() => document.getElementById(`dept-${i}`)?.scrollIntoView({ behavior: reduceMotion() ? "auto" : "smooth", block: "center" })}>{t.dept}</button>
           </li>
         ))}
       </ol>
@@ -354,17 +330,86 @@ const Timeline = () => {
   );
 };
 
+/* ---------- sponsors: logo slots by tier, then packages and the enquiry form ---------- */
 const PartnerGroups = () => {
-  const ph = (n: number) => Array.from({ length: n }, (_, i) => <div key={i} className="logo ph">Logo TBC</div>);
+  const ph = (n: number, label: string) => Array.from({ length: n }, (_, i) => <div key={i} className="logo ph">{label} {i + 1} <Tbc /></div>);
   const now = CV.sponsors.filter((x) => !x.past);
+  const logos = (list: Sponsor[]) => list.map((x) => <a key={x.name} className="logo" href={x.url} target="_blank" rel="noopener"><img src={x.logo} alt={x.name} /></a>);
   const groups: [string, ReactNode][] = [
-    ["Organiser", <div className="logo">FSKTM<br />Universiti Malaya</div>],
-    ["Sponsors", now.length ? now.map((x) => <a key={x.name} className="logo" href={x.url} target="_blank" rel="noopener"><img src={x.logo} alt={x.name} /></a>) : ph(6)],
-    ["Media partners", ph(4)],
-    ["Academic", ph(3)]
+    ["Organiser", <><div className="logo">PEKOM<br />Universiti Malaya</div><div className="logo">FSKTM<br />Universiti Malaya</div></>],
+    ["Platinum sponsors", now.length ? logos(now) : ph(2, "Platinum sponsor")],
+    ["Gold sponsors", ph(2, "Gold sponsor")],
+    ["Partners", ph(4, "Partner")],
+    ["Media partners", ph(4, "Media partner")],
+    ["Academic", ph(3, "Academic partner")]
   ];
   return <div>{groups.map(([name, body]) => <div className="pgroup" key={name}><span className="note">{name}</span><div className="logos">{body}</div></div>)}</div>;
 };
+
+const PastSponsors = () => {
+  const past = CV.sponsors.filter((s) => s.past);
+  return (
+    <div className="logo-wall">
+      {past.length
+        ? past.map((s) => <a className="sticker" key={s.name} href={s.url} target="_blank" rel="noopener"><img src={s.logo} alt={s.name} /></a>)
+        : Array.from({ length: 4 }, (_, i) => <div className="ph-box" key={i}>Logo <Tbc /></div>)}
+    </div>
+  );
+};
+
+/** Opens the visitor's mail app with the enquiry filled in, once the SPR address is set. */
+const SprForm = () => {
+  const [note, setNote] = useState<"missing" | "opened" | null>(null);
+  const to = CV.links.sprEmail;
+  const send = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const form = e.currentTarget;
+    if (!form.reportValidity()) return;
+    if (!to) { setNote("missing"); return; }
+    const fd = new FormData(form);
+    const subject = encodeURIComponent(`Sponsorship enquiry: ${fd.get("company")}`);
+    const text = encodeURIComponent(`${fd.get("message")}\n\n${fd.get("name")}\n${fd.get("company")}\n${fd.get("email")}`);
+    location.href = `mailto:${to}?subject=${subject}&body=${text}`;
+    setNote("opened");
+  };
+  return (
+    <form className="sticker" id="spr-form" noValidate onSubmit={send}>
+      <h3>Email the sponsorship team</h3>
+      <div className="form-warn"><span>This opens your email app with the message filled in. The team's address isn't added yet, so it can't send for now.</span></div>
+      <div className="form-grid">
+        <label>Your name<input name="name" required autoComplete="name" /></label>
+        <label>Company or organisation<input name="company" required autoComplete="organization" /></label>
+        <label className="full">Your email<input name="email" type="email" required autoComplete="email" /></label>
+        <label className="full">Message<textarea name="message" required></textarea></label>
+      </div>
+      <div className="row" style={{ marginTop: 22 }}><button className="btn" type="submit">Write the email</button></div>
+      <div className="result">
+        {note === "missing" && <div className="form-warn"><strong>Not sent.</strong><span>The SPR team's email address hasn't been added yet, so this can't be sent.</span></div>}
+        {note === "opened" && <div className="form-warn"><span>Your mail app should open with the message ready. If it doesn't, email <b>{to}</b>.</span></div>}
+      </div>
+    </form>
+  );
+};
+
+/* ---------- committee board: a card for every member, by department ---------- */
+const Board = () => (
+  <div className="board" id="committee-board">
+    {CV.committee.map((c, k) => (
+      <div className="board-dept" key={c.dept} id={`dept-${k}`}>
+        <h3 className="no-split">{c.dept}</h3>
+        <div className="grid">
+          {c.people.map((n, i) => (
+            <div className="sticker person" key={i}><div className="avatar"></div><h3>{isTbc(n) ? "Name to come" : n}</h3><p className="note" style={{ margin: 0 }}>Position <Tbc /></p></div>
+          ))}
+        </div>
+      </div>
+    ))}
+  </div>
+);
+
+const FaqBlock = ({ aud }: { aud: Aud }) => (
+  <>{CV.faq[aud].map((f) => <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>)}</>
+);
 
 export const Home = () => {
   const page = useRef<HTMLDivElement>(null);
@@ -382,7 +427,6 @@ export const Home = () => {
 
   return (
     <div ref={page}>
-      <Gate />
       {/* hero and intro share one background */}
       <div className="hero-zone">
         <div className="art-stick"><HeroArt /></div>
@@ -402,13 +446,15 @@ export const Home = () => {
       </div>
 
       <Strip />
+      <RoleSurvey />
+      <SeriesWindow />
       <Events />
 
       <section className="venue">
         <div className="wrap"><h2 className="venue-title" data-reveal=""><span>20 Feb to 27 Mar</span><span>FSKTM, Universiti Malaya</span></h2></div>
         <div className="venue-img" id="venue-img">
           <div className="ph-box">Venue photo from CND <Tbc /></div>
-          <Link className="btn sky venue-btn" to="/schedule">Dates and venues</Link>
+          <Jump className="btn sky venue-btn" to="schedule">Dates and venues</Jump>
           <div className="venue-copy"><span className="note">CodeVerse 2027<br />The venue</span><p>The undergrad hackathon is planned at the Faculty of Computer Science and Information Technology, Universiti Malaya, in Kuala Lumpur, and the Workshop Tour goes out to schools. Other venues are TBC.</p></div>
         </div>
       </section>
@@ -432,9 +478,10 @@ export const Home = () => {
 
       <section className="band">
         <div className="wrap">
-          <div className="section-head"><h2>Master timeline</h2><Link className="btn light" to="/schedule">Full schedule</Link></div>
+          <div className="section-head"><h2>Master timeline</h2><Jump className="btn light" to="schedule">Full schedule</Jump></div>
           <Timeline />
           <p className="note" style={{ marginTop: 20 }}>Striped bars are placeholders until PNP confirms each event's dates</p>
+          <div id="schedule"><Posters /></div>
         </div>
       </section>
 
@@ -453,30 +500,49 @@ export const Home = () => {
         </div>
       </section>
 
-      <section className="band alt">
-        <div className="wrap">
-          <div className="section-head"><h2 data-reveal="">Meet the team</h2><Link className="btn light" to="/committee">Meet the committee</Link></div>
-          <Team />
-        </div>
-      </section>
-
-      <section className="band alt dots">
+      <section className="band alt dots" id="sponsors">
         <div className="wrap">
           <div className="section-head"><h2 data-reveal="">Become</h2><h2 data-reveal="">a partner</h2></div>
-          <div className="statement" style={{ marginBottom: 64 }}><span></span><div><p style={{ maxWidth: "46ch" }}>Put your organisation in front of school, Pre-U and university students who are starting out in computing. The sponsorship team will share the packages.</p><Link className="btn light" to="/sponsors">Sponsorship packages</Link></div></div>
+          <div className="statement" style={{ marginBottom: 64 }}><span></span><div><p style={{ maxWidth: "46ch" }}>Put your organisation in front of school, Pre-U and university students who are starting out in computing. The sponsorship team will share the packages.</p>
+            <div className="row">
+              <Jump className="btn light" to="packages">Sponsorship packages</Jump>
+              {CV.links.sponsorDeck
+                ? <a className="btn light" href={CV.links.sponsorDeck} target="_blank" rel="noopener">Open the sponsorship deck</a>
+                : <span className="btn light off">Sponsorship deck <Tbc /></span>}
+            </div>
+          </div></div>
           <PartnerGroups />
+          <div className="section-head" id="packages" style={{ marginTop: 72 }}><div><h3 className="no-split" style={{ textTransform: "uppercase" }}>Sponsorship packages</h3><p className="lead">A short overview. The full details are in the deck.</p></div></div>
+          <div className="grid">{CV.packages.map((p, i) => <div className={`sticker ${i === 1 ? "purple" : ""}`} key={p.name}><h3>{p.name}</h3><Ticks list={p.perks} /></div>)}</div>
+          <h3 className="no-split" style={{ margin: "56px 0 18px", textTransform: "uppercase" }}>Past sponsors</h3>
+          <PastSponsors />
+          <div style={{ marginTop: 48, maxWidth: 860 }}><SprForm /></div>
         </div>
       </section>
 
-      <section className="band">
+      <section className="band alt" id="committee">
+        <div className="wrap">
+          <div className="section-head"><h2 data-reveal="">Meet the team</h2><Jump className="btn light" to="committee-board">Meet the committee</Jump></div>
+          <Team />
+          <div className="section-head" style={{ marginTop: 80 }}><div><h3 className="no-split" style={{ textTransform: "uppercase" }}>Committee board</h3><p className="lead">The High Committee and every department behind CodeVerse 2027. Names, positions and photos come from the Creative & Design team.</p></div></div>
+          <Board />
+        </div>
+      </section>
+
+      <section className="band" id="faq">
         <div className="wrap statement" style={{ alignItems: "end" }}>
           <h2 data-reveal=""><span style={{ display: "block" }}>Got</span><span style={{ display: "block", paddingLeft: ".5em" }}>questions?</span></h2>
           <div className="q-links">
-            <Link to="/faq"><span className="note">Read</span><b>The FAQ</b></Link>
+            <Jump to="faq-list"><span className="note">Read</span><b>The FAQ</b></Jump>
             <span><span className="note">Message</span><b>WhatsApp group <Tbc /></b></span>
             <span><span className="note">Email</span><b>Contact address <Tbc /></b></span>
             <div className="byte-says"><Byte pose="idea" /><p>&gt; stuck? Byte reads every question in the FAQ.</p></div>
           </div>
+        </div>
+        <div className="wrap faq" id="faq-list" style={{ maxWidth: 860, marginTop: 72 }}>
+          <div data-for="school"><h3 className="no-split" style={{ fontSize: 30 }}>School / Pre-U</h3><FaqBlock aud="school" /></div>
+          <div data-for="uni"><h3 className="no-split" style={{ fontSize: 30 }}>Undergrad</h3><FaqBlock aud="uni" /></div>
+          <p className="note">Still stuck? Contact details are in the footer.</p>
         </div>
       </section>
 
@@ -485,7 +551,7 @@ export const Home = () => {
           <p style={{ color: "#d9d3ff", fontSize: 15, maxWidth: "30ch" }}>Registration takes one form, with no account. Pick a workshop, a hackathon or the CTF.</p>
           <div>
             <h2 data-reveal=""><span>Don't miss CodeVerse</span><span>Register now</span></h2>
-            <div className="row" style={{ marginTop: 36 }}><Link className="btn" to="/register">Register</Link><Link className="btn light" to="/faq">Read the FAQ</Link></div>
+            <div className="row" style={{ marginTop: 36 }}><Jump className="btn" to="survey">Register</Jump><Jump className="btn light" to="faq-list">Read the FAQ</Jump></div>
           </div>
           <Byte pose="cheer" className="cta-byte" />
         </div>

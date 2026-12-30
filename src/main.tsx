@@ -4,6 +4,7 @@ import { App } from "./App";
 import "./styles/site.css";
 import "./styles/motion.css";
 import "./styles/ci.css";
+import "./styles/onepage.css";
 
 // show the right version from the first paint
 try {

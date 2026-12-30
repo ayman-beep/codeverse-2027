@@ -8,20 +8,31 @@ React 18, TypeScript, Vite, GSAP (ScrollTrigger and SplitText) and Three.js.
 ```bash
 npm install
 npm run dev            # local preview at http://localhost:5173
-npm run build          # production build in dist/, with clean addresses like /hackathon
-npm run build:preview  # build with #/ addresses that runs from any folder (used for GitHub Pages)
+npm run build          # production build in dist/
+npm run build:preview  # build that runs from any folder (used for GitHub Pages)
 ```
 
 ## Where things are
 
 - `src/data/content.ts`: every date, link, stop, FAQ and name on the site.
   Departments' updates go here. `null` or `"TBC"` shows as a TBC label.
-- `src/pages/`: one file per page (Home, Workshops, WorkshopStop, Hackathon,
-  Ctf, Schedule, Sponsors, Committee, Faq, Register, Submit, NotFound).
+- The site is one page, laid out like the team's wireframe. `src/pages/Home.tsx`
+  holds every section in order: hero, intro, photo strip, role survey, the series
+  window, events, venue, topics, numbers, master timeline with the event posters,
+  announcements, last year, sponsors, committee, FAQ and the closing call. The
+  header links jump to each section and the footer holds the contact details.
+- `src/components/SeriesWindow.tsx`: the role survey and the series window. It
+  shows 3 floating buttons until a role or a button is picked, then opens that
+  series with the other two in the taskbar. Undergraduate has Hackathon and CTF
+  tabs, Pre-U has the track picker, and Workshop Tour has the 4-state route map.
+  `src/lib/series.tsx` holds which series is open, and `Go` links open one from
+  anywhere on the page (`series:tour#map`, `series:undergrad/ctf`).
+- `src/components/Forms.tsx`: the registration and project forms.
 - `src/components/`: header, footer and shared pieces, the 3D planet
   (`Planet.tsx`, built in `src/lib/planet.ts`) and the tour map (`TourMap.tsx`).
 - `src/lib/audience.tsx`: the School / Pre-U and Undergrad switch. The stylesheet
   hides any block marked `data-for="school"` or `data-for="uni"` for the other version.
+- `src/styles/onepage.css`: the survey, the series window and the other one-page parts.
 - `src/styles/site.css`: the layout and the colour and font tokens at the top.
   `src/styles/motion.css` turns off older CSS transitions where GSAP now does the
   moving. `src/styles/ci.css` is the CodeVerse 2026/2027 brand layer from CND.
@@ -38,13 +49,13 @@ npm run build:preview  # build with #/ addresses that runs from any folder (used
 - Theme: glitching hero title, headings that decode like terminal text, a warped
   grid under the titles, a wireframe shell and floating wireframe pieces around
   the planet, terminal-style labels, and broken pixel corners on picture tiles.
-- Byte, the mascot: each page title has a 3D Byte (`src/lib/byte3d.ts`, Three.js)
+- Byte, the mascot: the hero and each series have a 3D Byte (`src/lib/byte3d.ts`, Three.js)
   made from CND's own drawings, so it looks exactly like the art. Each drawing is
   raised into a relief by a depth map (`src/assets/img/byte/depth/`, made with
   `python3 scripts/byte-depth.py`), with a darker back so it has thickness when it
   turns. Byte bobs, sways and turns gently on its own, dragging turns it and a tap makes it jump.
-  Each page uses the drawing that matches its pose. The flat drawings are used
-  everywhere else: the first-visit picker, the questions and closing sections, and
+  Each series uses the drawing that matches its pose. The flat drawings are used
+  everywhere else: the role survey, the questions and closing sections, and
   the forms' "Not sent" result. They also show until the 3D version loads, or if
   a browser has no WebGL. If CND sends new poses, drop them in
   `src/assets/img/byte/` and rerun the script.
@@ -63,7 +74,7 @@ npm run build:preview  # build with #/ addresses that runs from any folder (used
 ## Adding things
 
 - A tour stop: add it to `workshops` in `content.ts` (with longitude and latitude).
-  Its page at `/workshops/<slug>` appears by itself.
+  It appears as a station in the Workshop Tour series and on the map by itself.
 - A team photo: add `photo: "/img/team/technical.jpg"` to that department in
   `committee` and put the file in `public/img/team/`.
 - A sponsor: add `{ name, url, logo }` to `sponsors`.
@@ -73,11 +84,9 @@ npm run build:preview  # build with #/ addresses that runs from any folder (used
 The site is on GitHub Pages at https://ayman-beep.github.io/codeverse-2027/.
 `.github/workflows/pages.yml` builds it with `npm run build:preview` and deploys
 it on every push to `main` (Settings > Pages > Source must be GitHub Actions).
-That build uses `#/` addresses, so page links work on refresh without any
-server setup. To take the site down, turn Pages off in Settings or delete the repo.
+The site is one page, so it needs no server setup. To take the site down, turn Pages off in Settings or delete the repo.
 
-`netlify.toml` is kept for a host with clean addresses: it builds with
-`npm run build`, serves `dist/` and sends every address to the app.
+`netlify.toml` is kept for another host: it builds with `npm run build` and serves `dist/`.
 
 ## Still placeholder
 
