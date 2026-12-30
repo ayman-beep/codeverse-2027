@@ -46,7 +46,7 @@ const Header = () => {
       {CV.draftBanner && <div className="draft-strip">Draft site. Anything marked TBC is a placeholder until the department responsible confirms it.</div>}
       <header className="site-head">
         <div className="wrap head-in">
-          <Go className="brand" to="#home"><img src={markCi} alt="CodeVerse home" /><span>CodeVerse 2027</span></Go>
+          <Go className="brand" to="#home"><img src={markCi} alt="CodeVerse home" /><span className="brand-name">CodeVerse 2027</span><span className="brand-x" aria-hidden="true">×</span><img className="brand-pekom" src={pekomLogo} alt="PEKOM" /></Go>
           <nav className={`nav${open ? " open" : ""}`} id="nav" aria-label="Main" onClick={() => setOpen(false)}>
             {NAV.map((n) => <Go key={n.to} to={n.to} className={cur === n.to.slice(1) ? "active" : undefined} aria-current={cur === n.to.slice(1) ? "true" : undefined}>{n.label}</Go>)}
             <Go className="nav-cta" to="#survey">Register</Go>
