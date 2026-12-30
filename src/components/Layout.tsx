@@ -78,7 +78,7 @@ const Footer = () => {
           <Ext url={L.tiktok}>TikTok</Ext><Ext url={L.whatsappGroup}>WhatsApp group</Ext><Ext url={L.merch}>Merch</Ext>
         </div>
         <div className="foot-row">{NAV.map((n) => <Go key={n.to} to={n.to}>{n.label}</Go>)}<Go to="series:undergrad/hackathon#submit">Submit a project</Go></div>
-        <div className="foot-row" style={{ border: 0 }}><span>2027 CodeVerse, PEKOM UM</span><span>Brand from CND's CodeVerse 2026/2027 corporate identity</span></div>
+        <div className="foot-row" style={{ border: 0 }}><span>2027 CodeVerse, PEKOM UM</span><span>Brand from CND's CodeVerse corporate identity</span></div>
       </div>
     </footer>
   );

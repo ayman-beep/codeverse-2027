@@ -19,7 +19,7 @@ npm run build:preview  # build that runs from any folder (used for GitHub Pages)
 - The site is one page, laid out like the team's wireframe. `src/pages/Home.tsx`
   holds every section in order: hero, intro, photo strip, role survey, the series
   window, events, venue, topics, numbers, master timeline with the event posters,
-  announcements, last year, sponsors, committee, FAQ and the closing call. The
+  announcements, Instagram, sponsors, committee, FAQ and the closing call. The
   header links jump to each section and the footer holds the contact details.
 - `src/components/SeriesWindow.tsx`: the role survey and the series window. It
   shows 3 floating buttons until a role or a button is picked, then opens that
@@ -35,7 +35,7 @@ npm run build:preview  # build that runs from any folder (used for GitHub Pages)
 - `src/styles/onepage.css`: the survey, the series window and the other one-page parts.
 - `src/styles/site.css`: the layout and the colour and font tokens at the top.
   `src/styles/motion.css` turns off older CSS transitions where GSAP now does the
-  moving. `src/styles/ci.css` is the CodeVerse 2026/2027 brand layer from CND.
+  moving. `src/styles/ci.css` is the CodeVerse brand layer from CND.
 
 ## Brand (CND's corporate identity)
 

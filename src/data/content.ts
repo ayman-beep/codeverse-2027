@@ -32,7 +32,7 @@ export type Stop = { slug: string; title: string; school: string; state: string;
 export type Phase = { name: string; date: Maybe };
 export type ListItem = { id: string; name: string; blurb: string; href: string };
 export type Version = { label: string; list: ListItem[]; words: string[][] };
-export type Sponsor = { name: string; url: string; logo: string; past?: boolean };
+export type Sponsor = { name: string; url: string; logo: string };
 export type Department = { dept: string; people: Maybe[]; photo?: string };
 export type Winner = { place: string; team: string; idea: string; score: Maybe; repo?: string };
 export type Repo = { team: string; title: string; url: string };
@@ -328,7 +328,7 @@ export const CV: Content = {
     { name: "Package 3 (name TBC)", perks: ["Benefits from SPR's proposal"] }
   ],
   sponsors: [
-    // { name: "Company", url: "https://...", logo: "assets/img/sponsors/company.png", past: false }
+    // { name: "Company", url: "https://...", logo: "assets/img/sponsors/company.png" }
   ],
 
   // Committee (CND sends names, positions and photos).

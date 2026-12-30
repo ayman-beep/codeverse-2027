@@ -112,7 +112,7 @@ const Hero = () => {
 
 /* ---------- photo strip: each photo pops in on its own, then drifts right ---------- */
 const STRIP = [
-  { label: "CodeVerse 2026 photo", speed: -0.06, drift: 110 },
+  { label: "Event photo", speed: -0.06, drift: 110 },
   { label: "Workshop photo", speed: 0.04, drift: 50 },
   { label: "Hackathon photo", speed: -0.1, drift: 140 },
   { label: "CTF photo", speed: 0.02, drift: 70 },
@@ -333,7 +333,7 @@ const Timeline = () => {
 /* ---------- sponsors: logo slots by tier, then packages and the enquiry form ---------- */
 const PartnerGroups = () => {
   const ph = (n: number, label: string) => Array.from({ length: n }, (_, i) => <div key={i} className="logo ph">{label} {i + 1} <Tbc /></div>);
-  const now = CV.sponsors.filter((x) => !x.past);
+  const now = CV.sponsors;
   const logos = (list: Sponsor[]) => list.map((x) => <a key={x.name} className="logo" href={x.url} target="_blank" rel="noopener"><img src={x.logo} alt={x.name} /></a>);
   const groups: [string, ReactNode][] = [
     ["Organiser", <><div className="logo">PEKOM<br />Universiti Malaya</div><div className="logo">FSKTM<br />Universiti Malaya</div></>],
@@ -344,17 +344,6 @@ const PartnerGroups = () => {
     ["Academic", ph(3, "Academic partner")]
   ];
   return <div>{groups.map(([name, body]) => <div className="pgroup" key={name}><span className="note">{name}</span><div className="logos">{body}</div></div>)}</div>;
-};
-
-const PastSponsors = () => {
-  const past = CV.sponsors.filter((s) => s.past);
-  return (
-    <div className="logo-wall">
-      {past.length
-        ? past.map((s) => <a className="sticker" key={s.name} href={s.url} target="_blank" rel="noopener"><img src={s.logo} alt={s.name} /></a>)
-        : Array.from({ length: 4 }, (_, i) => <div className="ph-box" key={i}>Logo <Tbc /></div>)}
-    </div>
-  );
 };
 
 /** Opens the visitor's mail app with the enquiry filled in, once the SPR address is set. */
@@ -493,9 +482,7 @@ export const Home = () => {
 
       <section className="band">
         <div className="wrap">
-          <div className="section-head"><h2>Last year</h2><p className="note">Photos from CodeVerse 2026 <Tbc /></p></div>
-          <div className="gallery">{[1, 2, 3].map((i) => <div key={i} className="ph-box">CodeVerse 2026</div>)}</div>
-          <h3 style={{ margin: "56px 0 18px", textTransform: "uppercase" }}>On Instagram</h3>
+          <div className="section-head"><h2>On Instagram</h2><p className="note">Latest posts from CodeVerse 2027 <Tbc /></p></div>
           <div className="gallery">{[1, 2, 3].map((i) => <div key={i} className="ph-box">Instagram post</div>)}</div>
         </div>
       </section>
@@ -514,8 +501,6 @@ export const Home = () => {
           <PartnerGroups />
           <div className="section-head" id="packages" style={{ marginTop: 72 }}><div><h3 className="no-split" style={{ textTransform: "uppercase" }}>Sponsorship packages</h3><p className="lead">A short overview. The full details are in the deck.</p></div></div>
           <div className="grid">{CV.packages.map((p, i) => <div className={`sticker ${i === 1 ? "purple" : ""}`} key={p.name}><h3>{p.name}</h3><Ticks list={p.perks} /></div>)}</div>
-          <h3 className="no-split" style={{ margin: "56px 0 18px", textTransform: "uppercase" }}>Past sponsors</h3>
-          <PastSponsors />
           <div style={{ marginTop: 48, maxWidth: 860 }}><SprForm /></div>
         </div>
       </section>
